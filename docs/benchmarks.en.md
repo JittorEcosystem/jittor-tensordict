@@ -2,7 +2,7 @@
 
 [中文](benchmarks.md) · [README](../README.en.md)
 
-Tasks cover TensorDict batch indexing plus clone, field selection plus clone, and stacking two batches. See `python tools/benchmark.py --help` for task names. They call official APIs and do not represent full training or end-to-end throughput.
+Tasks cover TensorDict batch indexing plus clone, field selection plus clone, and stacking two batches. See `python tools/benchmark.py --help` for task names. They measure these operations through official APIs.
 
 ```bash
 python tools/benchmark.py --backend jittor --device cpu --task stack --batch 32 --width 128 --warmup 5 --iterations 20 --output "$STATE/stack-candidate.json"

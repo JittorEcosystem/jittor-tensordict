@@ -2,16 +2,16 @@
 
 [中文](upstream-guide.md) · [README](../README.en.md)
 
-Link to the fixed upstream commit `c34264a58b12471dc3e2913ea586b32431872d4c` instead of maintaining a duplicate full tutorial:
+Link to the fixed upstream commit `c34264a58b12471dc3e2913ea586b32431872d4c`:
 
 - [Getting started](https://github.com/pytorch/tensordict/tree/c34264a58b12471dc3e2913ea586b32431872d4c/GETTING_STARTED.md)
 - [Official tutorials](https://github.com/pytorch/tensordict/tree/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials)
 - [Gallery](https://github.com/pytorch/tensordict/tree/c34264a58b12471dc3e2913ea586b32431872d4c/gallery)
 - [Benchmark examples](https://github.com/pytorch/tensordict/tree/c34264a58b12471dc3e2913ea586b32431872d4c/benchmarks)
 
-This repository documents only Jittor installation, source guards and device evidence requirements. Upstream examples can require models, distributed services or other integrations; host fixtures do not establish their usability. A verl training stack may additionally require separately installed and validated TensorDict, Transformers and vLLM integrations.
+This repository documents only Jittor installation, source guards and device evidence requirements. Upstream examples can require models, distributed services or other integrations.
 
-`support/upstream-catalog.json` is reproducible discovery data: official test files, API modules, tutorials/examples. Discovery counts are not supported-feature counts or a coverage denominator. Actual parametrized pytest nodes are recorded only during collection.
+`support/upstream-catalog.json` is reproducible discovery data: official test files, API modules, tutorials/examples. Actual parametrized pytest nodes are recorded only during collection.
 
 ```bash
 python tools/upstream_inventory.py
@@ -20,6 +20,6 @@ python tools/upstream_inventory.py --write-catalog
 
 `upstream/lock.json` pins version, commit and every snapshot file hash. The snapshot carries the complete official test directory, original example/tutorial scripts and license, not the full project source. Default suites select only a subset. Validation rejects changed, missing and added files. On upgrade, reimport a reviewed commit; do not refresh hashes merely to suppress an integrity failure.
 
-Minimal API example: [examples/minimal.py](../examples/minimal.py). Run `python examples/minimal.py` inside the dedicated deployed frontend environment. This attempts real execution and is not a host CI acceptance result.
+Minimal API example: [examples/minimal.py](../examples/minimal.py). Run `python examples/minimal.py` inside the dedicated deployed frontend environment.
 
-The [support page](support.en.md) places a single aggregated Unit tests row first, followed by example task directories in the same table; flat tutorials retain individual topics. YAML configurations, API declarations and ordinary documentation remain reference material, not separate acceptance targets. Script discovery checks entry points only; dependencies and actual runtime behavior still require validation.
+The [support page](support.en.md) places a single aggregated Unit tests row first, followed by example task directories in the same table; flat tutorials retain individual topics. YAML configurations, API declarations and ordinary documentation remain reference material, not separate acceptance targets.
