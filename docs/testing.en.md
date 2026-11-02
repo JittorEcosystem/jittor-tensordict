@@ -24,3 +24,41 @@ Three TensorDict CUDA regressions migrated from core live in `tests/test_dense_c
 The support page aggregates official tests into the **Unit tests** row. Full module paths, per-device status, node mappings and limitations remain in [`scope.json` → `upstream_features` with `group=tests`](../support/scope.json); execution evidence remains in [`results.json` → `runtime_runs`](../support/results.json). Use `--node` to select a module or parameterized node. A module row with accepted nodes is not proof that its entire collection passed.
 
 The pinned TensorDict tutorials are flat files under `tutorials/sphinx_tuto/`, not separate task directories. Each tutorial keeps its own topic (such as `tensordict_memory` or `tensorclass_fashion`) and pinned script link, instead of merging unrelated topics into one Sphinx directory row. Script identities and evidence remain in `scope.json.upstream_features` where `group=examples`.
+
+Three TensorDict CUDA regressions migrated from core live in `tests/test_dense_cuda.py`. Run explicitly with `JITTOR_TORCH_SHIM=1 python -m pytest --runtime tests/test_dense_cuda.py`. Missing CUDA or dependencies fail; migration grants no new hardware acceptance.
+
+## Complete fixed component protocol
+
+The former Jittor main-repository component gate is now self-contained here:
+indexing, boolean masks, lazy_stack and Linear: 29 tensor comparisons across base, seed-7 perturbation and three SGD steps, in 6 independent workers. This scope does not imply whole-library coverage.
+
+```bash
+python tools/provision_component.py --state-root "$STATE/component" \
+  --jittor-source "$JITTOR_SOURCE" --run
+```
+
+The provisioner pins official upstream Git and wheel identities, creates separate
+candidate/oracle environments, resolves and saves their package locks, and runs
+`tools/run_component_gate.py`. It preserves fixed weights, full output and
+parameter/input gradient checks, actual device observations, zero fallback,
+source hashes, independent binary PyTorch identity and the TensorDict training
+trajectory. Output must be outside both checkouts. The explicit Jittor source is
+the framework under test; no Jittor private test files are loaded. Both source
+checkouts must be clean and committed. `--source-cache` accepts an exact clean
+upstream checkout for offline Git reuse; package provisioning still needs the
+package indexes. Runtime measurement is offline.
+
+For already provisioned CPU/CUDA interpreters:
+
+```bash
+python tools/run_component_gate.py --jittor-source "$JITTOR_SOURCE" \
+  --candidate-python "$CANDIDATE_PYTHON" --oracle-python "$ORACLE_PYTHON" \
+  --device cpu --checkout "$UPSTREAM_SOURCE" --wheel "$UPSTREAM_WHEEL" \
+  --output "$STATE/evidence" --cache-root "$STATE/benchmark-cache"
+```
+
+The scheduled/manual `component.yml` workflow runs CPU acceptance. CUDA requires
+one explicitly allocated device and a matching CUDA oracle. ROCm/NPU are not
+accepted by this protocol yet. Host tests validate evidence rejection, not
+numerical/device support. Migration does not relabel old results as fresh runs;
+update support evidence only after the complete protocol succeeds.

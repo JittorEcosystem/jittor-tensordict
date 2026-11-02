@@ -24,3 +24,37 @@ python tools/run_upstream_tests.py --backend torch --device cpu --suite utilitie
 支持页将官方测试汇总为一行 **单测**。完整模块路径、逐设备状态、节点映射与限制保留在 [`scope.json` 的 `upstream_features`（`group=tests`）](../support/scope.json)，执行证据保留在 [`results.json` 的 `runtime_runs`](../support/results.json)。可用 `--node` 选择模块或参数化节点；模块内有已验收节点不代表其完整收集范围均通过。
 
 固定版本的 TensorDict 教程平铺在 `tutorials/sphinx_tuto/` 下，没有独立任务子目录。因此每篇教程保留各自主题（如 `tensordict_memory`、`tensorclass_fashion`）及固定脚本链接，不将无关主题全部合并成 Sphinx 目录一行。脚本身份与证据保留在 `scope.json.upstream_features` 的 `group=examples` 项中。
+
+主仓迁入的三项 TensorDict CUDA 回归位于 `tests/test_dense_cuda.py`，用 `JITTOR_TORCH_SHIM=1 python -m pytest --runtime tests/test_dense_cuda.py` 显式执行。缺少 CUDA 或依赖会失败；迁移本身不代表新增硬件验收。
+
+## 完整固定组件协议
+
+原 Jittor 主仓组件门禁现在由本仓独立维护：索引、布尔 mask、lazy_stack 和 Linear；base、seed-7 扰动及 3 步 SGD 共 29 个张量、6 个独立进程。
+这些场景不能代表整库覆盖。
+
+```bash
+python tools/provision_component.py --state-root "$STATE/component" \
+  --jittor-source "$JITTOR_SOURCE" --run
+```
+
+准备工具固定官方源码提交与 wheel 字节，创建独立 candidate/oracle 环境，解析并保存
+依赖锁，再运行 `tools/run_component_gate.py`。协议保留固定权重、完整输出和参数/输入
+梯度比较、实际设备观察、零 fallback、源码哈希、独立真实 PyTorch 二进制身份，以及
+TensorDict 三步训练轨迹。产物必须位于两个仓库之外。显式 Jittor 源码是被测框架，
+不加载主仓私有测试文件；两个源码仓库必须干净且已提交。`--source-cache` 可复用精确
+匹配的干净上游 Git checkout；依赖准备仍需访问包索引，数值执行阶段离线。
+
+已准备好的 CPU/CUDA 解释器可直接运行：
+
+```bash
+python tools/run_component_gate.py --jittor-source "$JITTOR_SOURCE" \
+  --candidate-python "$CANDIDATE_PYTHON" --oracle-python "$ORACLE_PYTHON" \
+  --device cpu --checkout "$UPSTREAM_SOURCE" --wheel "$UPSTREAM_WHEEL" \
+  --output "$STATE/evidence" --cache-root "$STATE/benchmark-cache"
+```
+
+`component.yml` 定时/手工工作流执行 CPU 验收。CUDA 要求明确分配一张卡并使用匹配的
+CUDA oracle；该协议尚不接受 ROCm/NPU。主机测试只证明错误证据会被拒绝，不能证明
+数值或设备支持。迁移不会把旧记录改成新验收；完整协议实际通过后再更新支持证据。
+
+验收前为每个任务选择可运行的代表脚本/配置，记录脚本、模型/checkpoint 修订与规模、dtype、真实 device、数值容差和目标等级（L1–L4）；与同配置的独立原生 PyTorch 参考对拍，仅记录实测范围及相关输出/梯度/状态。无需跑完该目录所有脚本或模型变体；未选变体、现有硬件无法运行的模型（如 DeepSeek V4）保持未验证，不算失败。任务单元格标“部分”表示覆盖范围有限，不表示已验收代表配置失败，也不能外推到其它模型、脚本或芯片。纯容器教程无需模型 checkpoint：应明确注明不适用，并记录数据形状与操作范围。
