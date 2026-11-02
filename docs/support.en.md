@@ -8,7 +8,7 @@ Recorded Jittor official-test runs: 0; fully passed node/hardware combinations: 
 
 [Test scope and reproducible commands](testing.en.md) · `python tools/run_host_tests.py`
 
-Local host contracts: 160 passed, 5 skipped; no tensor/device execution.
+Local host contracts: 162 passed, 5 skipped; no tensor/device execution.
 
 ## Acceptance criteria
 
@@ -29,22 +29,25 @@ For TensorDict, compare keys, shapes, dtypes, values, aliases/mutations and rele
 
 ## Tests and examples
 
-Unit tests are aggregated into one row; each executable example follows in the same table. Source discovery is not runtime acceptance.
+Unit tests are aggregated into one row; example tasks follow in the same table, grouped by their upstream task directory. Source discovery is not runtime acceptance.
 
 | Test / example | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 |---|---|---|---|---|
 | [Unit tests](testing.en.md) | unverified | unverified | unverified | unverified |
-| [tutorials/sphinx_tuto/data_fashion.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/data_fashion.py) | unverified | unverified | unverified | unverified |
-| [tutorials/sphinx_tuto/export.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/export.py) | unverified | unverified | unverified | unverified |
-| [tutorials/sphinx_tuto/streamed_tensordict.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/streamed_tensordict.py) | unverified | unverified | unverified | unverified |
-| [tutorials/sphinx_tuto/tensorclass_fashion.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensorclass_fashion.py) | unverified | unverified | unverified | unverified |
-| [tutorials/sphinx_tuto/tensorclass_imagenet.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensorclass_imagenet.py) | unverified | unverified | unverified | unverified |
-| [tutorials/sphinx_tuto/tensordict_keys.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_keys.py) | unverified | unverified | unverified | unverified |
-| [tutorials/sphinx_tuto/tensordict_memory.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_memory.py) | unverified | unverified | unverified | unverified |
-| [tutorials/sphinx_tuto/tensordict_module.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_module.py) | unverified | unverified | unverified | unverified |
-| [tutorials/sphinx_tuto/tensordict_preallocation.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_preallocation.py) | unverified | unverified | unverified | unverified |
-| [tutorials/sphinx_tuto/tensordict_shapes.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_shapes.py) | unverified | unverified | unverified | unverified |
-| [tutorials/sphinx_tuto/tensordict_slicing.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_slicing.py) | unverified | unverified | unverified | unverified |
+| [data_fashion](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/data_fashion.py) | unverified | unverified | unverified | unverified |
+| [export](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/export.py) | unverified | unverified | unverified | unverified |
+| [streamed_tensordict](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/streamed_tensordict.py) | unverified | unverified | unverified | unverified |
+| [tensorclass_fashion](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensorclass_fashion.py) | unverified | unverified | unverified | unverified |
+| [tensorclass_imagenet](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensorclass_imagenet.py) | unverified | unverified | unverified | unverified |
+| [tensordict_keys](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_keys.py) | unverified | unverified | unverified | unverified |
+| [tensordict_memory](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_memory.py) | unverified | unverified | unverified | unverified |
+| [tensordict_module](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_module.py) | unverified | unverified | unverified | unverified |
+| [tensordict_preallocation](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_preallocation.py) | unverified | unverified | unverified | unverified |
+| [tensordict_shapes](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_shapes.py) | unverified | unverified | unverified | unverified |
+| [tensordict_slicing](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_slicing.py) | unverified | unverified | unverified | unverified |
+
+Example task rows link to pinned upstream directories. Flat tutorials without separate task directories remain individual topics. Script identities, evidence and limitations remain in the [testing records](testing.en.md). A passing variant does not accept every script, model or hardware combination in the task.
+
 
 Unit-test evidence remains bounded by its recorded nodes and hardware. Any accepted subset is partial here, even when every module has some evidence; a full-suite pass requires complete collection and execution evidence. Module/node mappings and limitations are linked from the testing guide. Host tests and native PyTorch runs never promote this row.
 

@@ -22,3 +22,5 @@ python tools/run_upstream_tests.py --backend torch --device cpu --suite utilitie
 主仓迁入的三项 TensorDict CUDA 回归位于 `tests/test_dense_cuda.py`，用 `JITTOR_TORCH_SHIM=1 python -m pytest --runtime tests/test_dense_cuda.py` 显式执行。缺少 CUDA 或依赖会失败；迁移本身不代表新增硬件验收。
 
 支持页将官方测试汇总为一行 **单测**。完整模块路径、逐设备状态、节点映射与限制保留在 [`scope.json` 的 `upstream_features`（`group=tests`）](../support/scope.json)，执行证据保留在 [`results.json` 的 `runtime_runs`](../support/results.json)。可用 `--node` 选择模块或参数化节点；模块内有已验收节点不代表其完整收集范围均通过。
+
+固定版本的 TensorDict 教程平铺在 `tutorials/sphinx_tuto/` 下，没有独立任务子目录。因此每篇教程保留各自主题（如 `tensordict_memory`、`tensorclass_fashion`）及固定脚本链接，不将无关主题全部合并成 Sphinx 目录一行。脚本身份与证据保留在 `scope.json.upstream_features` 的 `group=examples` 项中。
