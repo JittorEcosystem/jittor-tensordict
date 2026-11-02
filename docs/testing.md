@@ -2,7 +2,7 @@
 
 [English](testing.en.md) · [README](../README.md)
 
-分三层维护：`tests/` 是不启动 JIT 的 adapter 契约与工具负向测试；`upstream/snapshot/` 是未修改的官方测试；完整任务和多芯片验收需要独立设备环境。默认 CI 只运行第一层和打包检查。
+主机测试位于 `tests/`，官方测试位于 `upstream/snapshot/`。CI 执行主机测试和打包检查；设备验收使用独立运行环境。
 
 ```bash
 python tools/run_host_tests.py
@@ -13,9 +13,9 @@ python tools/run_upstream_tests.py --backend jittor --device cpu --suite utiliti
 python tools/run_upstream_tests.py --backend torch --device cpu --suite utilities --output "$STATE/official-torch.json"
 ```
 
-`--suite` 的定义在 `support/upstream-suites.json`；也可重复 `--node` 指定官方文件或节点。运行器隔离本仓库 pytest 配置，保留官方 conftest，拒绝路径越界、backend 身份错误、设备探针错误及 Jittor CPU 回退。禁用自动加载外部 pytest 插件；需要插件的官方测试必须明确维护 runner 依赖与启用策略。任何依赖缺失和收集失败必须修复或记录，不能作为通过。
+`--suite` 的定义在 `support/upstream-suites.json`；也可重复 `--node` 指定官方文件或节点。运行器使用官方 conftest，校验测试路径、backend 身份、设备与 fallback。外部 pytest 插件由维护者显式配置依赖和启用方式。
 
-结果记录收集节点、setup/call/teardown、skip、xfail、错误和版本。exit 0 但没有真正 call passed 时仍失败。设备探针和主进程 fallback 监控不能证明每个参数化测试或分布式子进程的设备；逐项提升支持时需检查每个要求节点的真实 call 通过、无 setup/teardown 失败、独立 PyTorch 数值对照及相应硬件证据。
+结果记录收集节点、setup/call/teardown、skip、xfail、错误和版本。验收要求选定节点的三个阶段全部通过，并提供各测试节点与 worker 的设备位置、fallback 记录和独立 PyTorch 数值对照。
 
 当前 5 项仍因独立 oracle bootstrap 缺失而跳过，设置 `JITTOR_VERL_ORACLE_BOOTSTRAP` 指向经过审查的外部 bootstrap 才能补验。TensorDict CUDA 重建测试以 `--runtime` 显式启用。CPU/CUDA 执行器已提供，但未运行；ROCm/Ascend 仅列待验收。
 
@@ -23,9 +23,9 @@ python tools/run_upstream_tests.py --backend torch --device cpu --suite utilitie
 
 支持页将官方测试汇总为一行 **单测**。完整模块路径、逐设备状态、节点映射与限制保留在 [`scope.json` 的 `upstream_features`（`group=tests`）](../support/scope.json)，执行证据保留在 [`results.json` 的 `runtime_runs`](../support/results.json)。可用 `--node` 选择模块或参数化节点。
 
-固定版本的 TensorDict 教程平铺在 `tutorials/sphinx_tuto/` 下，没有独立任务子目录。因此每篇教程保留各自主题（如 `tensordict_memory`、`tensorclass_fashion`）及固定脚本链接，不将无关主题全部合并成 Sphinx 目录一行。脚本身份与证据保留在 `scope.json.upstream_features` 的 `group=examples` 项中。
+TensorDict 教程按 `tutorials/sphinx_tuto/` 中的主题分别列项，例如 `tensordict_memory` 和 `tensorclass_fashion`，链接到固定版本脚本。脚本身份与证据保留在 `scope.json.upstream_features` 的 `group=examples` 项中。
 
-验收前为每个任务选择可运行的代表脚本/配置，记录脚本、模型/checkpoint 修订与规模、dtype、真实 device、数值容差和目标等级（L1–L4）；与同配置的独立原生 PyTorch 参考对拍，仅记录实测范围及相关输出/梯度/状态。无需跑完该目录所有脚本或模型变体；未选变体、现有硬件无法运行的模型（如 DeepSeek V4）保持未验证，不算失败。“部分”表示覆盖范围有限。纯容器教程无需模型 checkpoint：应明确注明不适用，并记录数据形状与操作范围。
+每个任务选择适配目标硬件的代表脚本/配置，记录脚本、模型/checkpoint 修订与规模、dtype、device、容差和目标等级（L1–L4），与同配置的独立原生 PyTorch 参考对拍。验收范围为选定配置；其余配置记为未验证。纯容器教程记录数据形状、操作范围，并将模型 checkpoint 标为不适用。
 
 ## 完整固定组件协议
 
@@ -39,8 +39,8 @@ python tools/provision_component.py --state-root "$STATE/component" \
 准备工具固定官方源码提交与 wheel 字节，创建独立 candidate/oracle 环境，解析并保存
 依赖锁，再运行 `tools/run_component_gate.py`。协议保留固定权重、完整输出和参数/输入
 梯度比较、实际设备观察、零 fallback、源码哈希、独立真实 PyTorch 二进制身份，以及
-TensorDict 三步训练轨迹。产物必须位于两个仓库之外。显式 Jittor 源码是被测框架，
-不加载主仓私有测试文件；两个源码仓库必须干净且已提交。`--source-cache` 可复用精确
+TensorDict 三步训练轨迹。产物必须位于两个仓库之外。显式 Jittor 源码是被测框架；
+两个源码仓库必须干净且已提交。`--source-cache` 可复用精确
 匹配的干净上游 Git checkout；依赖准备仍需访问包索引，数值执行阶段离线。
 
 已准备好的 CPU/CUDA 解释器可直接运行：
@@ -77,15 +77,15 @@ python tools/protocol/collect_component_scorecard.py --jittor-source "$JITTOR_SO
 
 | 层次 | 所需证据 |
 |---|---|
-| L1：能运行 | 真实官方 API 无错误执行；仅导入成功不够，不声明数值一致。 |
-| L2：数值对齐 | 独立原生 PyTorch 环境；上游版本、checkpoint、全部参数与 buffers、输入、seed、dtype、device 一致。对比输出/logits/loss，以及所有相关输入梯度和参数梯度，包含 None/零/NaN/Inf 掩码。运行前声明各 dtype 的 atol/rtol，不要求逐位相同。 |
+| L1：能运行 | 真实官方 API 完成指定操作并返回预期结构。 |
+| L2：数值对齐 | 独立原生 PyTorch 环境；上游版本、checkpoint、全部参数与 buffers、输入、seed、dtype、device 一致。对比输出/logits/loss，以及所有相关输入梯度和参数梯度，包含 None/零/NaN/Inf 掩码。运行前声明各 dtype 的 atol/rtol。 |
 | L3：训练/状态对齐 | 多步 loss、参数和优化器状态轨迹；声明 checkpoint 能力时还需保存与恢复验收。 |
-| L4：性能验收 | 同步执行，使用明确的真实规模，与独立基线比较速度及峰值内存，并声明验收阈值；仅输出耗时不算验收。 |
+| L4：性能验收 | 同步执行，使用明确的真实规模，与独立基线比较速度及峰值内存，并声明验收阈值。 |
 
-每个适用层次都要求节点实际张量位于声明的真实设备，并且零 fallback；父进程探针不能证明 worker 或测试节点。CPU、CUDA、ROCm、Ascend 分别验收，记录各自的型号、dtype 和模型。推理或不可微功能的 backward 可标不适用，但必须说明具体原因。
+每个适用层次都记录测试节点及 worker 的实际张量位置和零 fallback。CPU、CUDA、ROCm、Ascend 分别验收，记录各自的型号、dtype 和模型。推理或不可微功能的 backward 可标不适用，但必须说明具体原因。
 
-状态含义：**已验收**受链接证据范围限制；**部分**必须说明限制；**不支持**需有已知不兼容依据；**阻塞**表示记录中的前置条件或未解决失败，不是通过（解决前保留待验收并说明限制）；**不适用**必须说明原因。
+状态含义：**已验收**受链接证据范围限制；**部分**必须说明限制；**不支持**需有已知不兼容依据；**阻塞**记录待满足的前置条件或待解决的问题；**不适用**必须说明原因。
 
-TensorDict 应对比 keys、shape、dtype、值、别名/修改行为及相关容器状态；storage、memmap、序列化能力还需持久化和重新加载检查。纯容器操作不强求 logits；只有可微操作要求梯度对齐。
+TensorDict 应对比 keys、shape、dtype、值、别名/修改行为及相关容器状态；storage、memmap、序列化能力还需持久化和重新加载检查。可微操作还需梯度对齐。
 
 当前执行摘要见[验证记录](validation.md#execution-results)；[支持表](support.md)只保留任务级状态入口。
