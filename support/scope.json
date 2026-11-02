@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "interpretation": "Host contracts are not tensor/device/end-to-end acceptance.",
+  "cases": [
+    {
+      "id": "leaf-registry",
+      "description": "Private accepted-leaf registry and validators",
+      "tests": [
+        "tests/test_tensordict_adapter.py"
+      ],
+      "host_contract": "fixture_subset_passed",
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "evidence": "results.json"
+    },
+    {
+      "id": "jagged-rebuild",
+      "description": "Detached packed reconstruction via public nested API",
+      "tests": [
+        "tests/test_jagged_rebuild.py"
+      ],
+      "host_contract": "fixture_subset_passed",
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "evidence": "results.json"
+    },
+    {
+      "id": "consolidated-transport",
+      "description": "Source-pinned pickle transport preserving storage metadata",
+      "tests": [
+        "tests/test_consolidated_transport.py"
+      ],
+      "host_contract": "fixture_subset_passed",
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "evidence": "results.json"
+    },
+    {
+      "id": "four-axis-transport",
+      "description": "Opt-in verl position_ids reconstruction at axis2",
+      "tests": [
+        "tests/test_four_axis_transport.py"
+      ],
+      "host_contract": "fixture_subset_passed",
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "evidence": "results.json"
+    }
+  ]
+}

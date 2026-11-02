@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "status": "host_contracts_passed",
+  "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+  "package_version": "2.0.0.dev1",
+  "test_command": "python tools/run_host_tests.py",
+  "passed": 67,
+  "skipped": 5,
+  "skip_reason": "External independent oracle bootstrap not available; set JITTOR_VERL_ORACLE_BOOTSTRAP to enable those checks.",
+  "runtime_files_excluded": [
+    "tests/test_jagged_rebuild_cuda.py"
+  ],
+  "device_execution": false,
+  "raw_log_sha256": "ac08b7248a92779853d53986e81ca8e6b8dcd529c49bd2f4454ea95550535b90",
+  "runtime_source_sha256": {
+    "jittor_tensordict/__init__.py": "9ad17f4f782e91350bda9f19b9e0b5364e6afb850a7be197bcd7d72b8c5cd0fd",
+    "jittor_tensordict/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+    "jittor_tensordict/jagged_rebuild.py": "372d8bc93dd0ae515e315282ff1d528f6949476a177c8ceae06b4d1348c0ac48",
+    "jittor_tensordict/consolidated_transport.py": "17574c36a677f47b61ea84e8e0d313e0c38913823471afcf30c76fae5de36718"
+  },
+  "test_fixture_sha256": {
+    "tests/_td_v010_rebuild_fixture.py": "616a03bb8e5e9099001d18a749919ae73eb8959cdc9a7bf488ff35fe7c5cce42",
+    "tests/_td_v010_transport_fixture.py": "5d97b1ed5a9b993ab1becb0b1aa812d9b81ef34dd5e0e3f6da64a189d064e537"
+  }
+}
