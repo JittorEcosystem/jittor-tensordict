@@ -2,6 +2,46 @@
 
 [中文](support.md) · [English](support.en.md)
 
+## Unit tests and current acceptance
+
+Host contracts: 148 passed, 5 skipped; no tensor/device execution. Missing external oracle bootstrap remains an explicit skip.
+
+Recorded Jittor official-test runs: 0; fully passed node/hardware combinations: 0. These are recorded executions, not automatic numerical acceptance. Native PyTorch-only smoke and historical runs do not count as current Jittor runs.
+
+[Test scope and reproducible commands](testing.en.md) · `python tools/run_host_tests.py`
+
+### Adapter and tooling contracts
+
+These are the existing local checks, not the full upstream feature list. Fixture success does not accept an end-to-end workflow.
+
+| Capability | Host evidence | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
+|---|---|---|---|---|---|
+| Private accepted-leaf registry and validators | fixture_subset_passed | unverified | unverified | unverified | unverified |
+| Detached packed reconstruction via public nested API | fixture_subset_passed | unverified | unverified | unverified | unverified |
+| Source-pinned pickle transport preserving storage metadata | fixture_subset_passed | unverified | unverified | unverified | unverified |
+| Opt-in verl position_ids reconstruction at axis2 | fixture_subset_passed | unverified | unverified | unverified | unverified |
+| Batch indexing and clone microbenchmark | tool_negative_controls_only; numerical execution unverified | unverified | unverified | unverified | unverified |
+| Field selection and clone microbenchmark | tool_negative_controls_only; numerical execution unverified | unverified | unverified | unverified | unverified |
+| Stack two batches microbenchmark | tool_negative_controls_only; numerical execution unverified | unverified | unverified | unverified | unverified |
+| Selected official container/utility tests | tool_negative_controls_only; numerical execution unverified | unverified | unverified | unverified | unverified |
+
+## Acceptance criteria
+
+**Unverified** means no matching evidence, or evidence lacks the required depth; it does not mean unsupported. Host tests validate fixtures, adapters and tooling only. A bounded accepted cell covers only its recorded nodes and assertions: it is not automatically L2 or L3.
+
+| Level | Required evidence |
+|---|---|
+| L1: runs | Real official API completes without errors; import success alone is insufficient. No numerical-equivalence claim. |
+| L2: numerical parity | Independent native PyTorch environment; same upstream version, checkpoint, all parameters and buffers, inputs, seed, dtype and device. Compare outputs/logits/loss and every relevant input and parameter gradient, including None/zero/NaN/Inf masks. Declare dtype-specific atol/rtol before execution; equality is not necessarily bitwise. |
+| L3: training/state parity | Multiple steps: loss, parameters and optimizer-state trajectories; checkpoint save/restore where claimed. |
+| L4: performance acceptance | Synchronize execution, use realistic declared sizes, compare speed and peak memory against an independent baseline with a declared acceptance threshold; timing alone does not qualify. |
+
+Every applicable level requires actual per-node tensor placement on the declared physical device and zero fallback. A parent-process probe is not worker/node proof. CPU, CUDA, ROCm and Ascend results are independent; one board/dtype/model does not accept an entire family. Inference or non-differentiable features may mark backward not applicable only with a specific reason.
+
+Status meanings: **supported** is bounded by linked evidence; **partial** has explicit limits; **unsupported** requires a known incompatibility; **blocked** describes a recorded prerequisite or unresolved failure, not a pass (retain unverified/limitations until resolved); **not applicable** requires a reason. L1–L4 are acceptance definitions, not newly awarded badges.
+
+For TensorDict, compare keys, shapes, dtypes, values, aliases/mutations and relevant container state. Storage/memmap/serialization claims require persistence and reload checks; no logits are required for container-only operations. Gradients apply only to differentiable operations.
+
 ## Official capability inventory
 
 Pinned upstream: [TensorDict 0.10.0 @ c34264a58b12](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/README.md).
@@ -214,22 +254,6 @@ This is a review inventory derived from declared entry points, not an exhaustive
 | [Shape and batch semantics (official guide/example)](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_shapes.py) | unverified | unverified | unverified | unverified |
 | [Slicing and indexing (official guide/example)](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_slicing.py) | unverified | unverified | unverified | unverified |
 
-## Adapter and tooling contracts
-
-These are the existing local checks, not the full upstream feature list. Fixture success does not accept an end-to-end workflow.
-
-Host contracts: 146 passed, 5 skipped; no tensor/device execution. Missing external oracle bootstrap remains an explicit skip.
-
-| Capability | Host evidence | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
-|---|---|---|---|---|---|
-| Private accepted-leaf registry and validators | fixture_subset_passed | unverified | unverified | unverified | unverified |
-| Detached packed reconstruction via public nested API | fixture_subset_passed | unverified | unverified | unverified | unverified |
-| Source-pinned pickle transport preserving storage metadata | fixture_subset_passed | unverified | unverified | unverified | unverified |
-| Opt-in verl position_ids reconstruction at axis2 | fixture_subset_passed | unverified | unverified | unverified | unverified |
-| Batch indexing and clone microbenchmark | tool_negative_controls_only; numerical execution unverified | unverified | unverified | unverified | unverified |
-| Field selection and clone microbenchmark | tool_negative_controls_only; numerical execution unverified | unverified | unverified | unverified | unverified |
-| Stack two batches microbenchmark | tool_negative_controls_only; numerical execution unverified | unverified | unverified | unverified | unverified |
-| Selected official container/utility tests | tool_negative_controls_only; numerical execution unverified | unverified | unverified | unverified | unverified |
 
 Each accepted cell requires matching framework/integration/upstream identity, physical platform, zero fallback delta, full successful lifecycle of every required node and a separate PyTorch oracle with reviewed numerical assertions. Hardware-specific exceptions remain scoped.
 

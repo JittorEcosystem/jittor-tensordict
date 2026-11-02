@@ -66,7 +66,7 @@ def test_each_official_feature_and_limit_is_visible_in_both_languages():
         text=support_matrix.render(scope,results,english)
         for feature in scope['upstream_features']:assert feature['sources'][0] in text
         assert row['limitations'] in text
-        assert text.index('## Official capability' if english else '## 官方能力')<text.index('## Adapter')
+        assert text.index('### Adapter')<text.index('## Official capability' if english else '## 官方能力')
 
 def test_missing_official_row_fails_check_mode(tmp_path,monkeypatch):
     scope=json.loads((ROOT/'support/scope.json').read_text());scope['upstream_features'].pop()
