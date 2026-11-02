@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "scope": "Selected official test files, not full-library support. CPU selection does not imply every parametrized test is CPU-only; evidence records each collected node.",
+  "suites": {
+    "containers": {
+      "device": "cpu",
+      "nodes": [
+        "test/test_tensordict.py"
+      ]
+    },
+    "utilities": {
+      "device": "cpu",
+      "nodes": [
+        "test/test_utils.py"
+      ]
+    },
+    "tensorclass": {
+      "device": "cpu",
+      "nodes": [
+        "test/test_tensorclass.py"
+      ]
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/pytorch/tensordict",
+  "commit": "c34264a58b12471dc3e2913ea586b32431872d4c",
+  "version": "0.10.0",
+  "test_directory": "test",
+  "snapshot_scope": "Complete upstream test directory plus root test configuration/license; not a full source checkout. Default suite is a selected subset. Tests requiring omitted external assets or services need an explicit upstream environment.",
+  "files_sha256": {
+    "LICENSE": "c5d8d2e3fc64f88c272ee2050af4d84e5f58f1a5d17a3aa99a47b77466a6fe72",
+    "pyproject.toml": "2b9d9534618860a807d8b39a9de70b5072496ecc5bd34fa06f0f3894167d6c43",
+    "pytest.ini": "17a7d1fc3e9607043ec21a09f3387407148efcc4d17f184db6690117662d452f",
+    "setup.cfg": "d08d3faea8e0ae543a456505df105444c3b765b19b92df49dd8304b6ea2f82a6",
+    "source-tree.json": "621348a4d32788ea1bb8135947ac04bb6fc7df0276de1b84265dd60c185c51cc",
+    "test/_utils_internal.py": "1c9c8186355ce85b6b082def5af78e939d4bba2bd3e9eee7ffe0412816106110",
+    "test/artifacts/mmap_example/meta.json": "de3ed49f677b2e3f4529e6266faa8f67ef97ed57f9092bcf5d1720b300e4b58c",
+    "test/artifacts/mmap_example/nested/bfloat16.memmap": "90c6ab139a228af9c5e79b058548f0a83e0ab172aa141e68e5040ab7280099eb",
+    "test/artifacts/mmap_example/nested/int64.memmap": "35966776248c2c7e0a3755fa6102c02f9e8c600bfb2e9afae3d34e140ec82424",
+    "test/artifacts/mmap_example/nested/meta.json": "6dfdb0dac2b9b06370f68c5e71d258da73f29644d09ccfa42aaae880c7b5f0fe",
+    "test/artifacts/mmap_example/nested/string/meta.json": "5983a1713647595a71011209fdf156a61c6eace6000f5f4295935b03c159450c",
+    "test/conftest.py": "9941cdf628b82d5ab1fe77d75265269ed037d48191e9f18f2240e23c1e75c087",
+    "test/smoke_test.py": "38da04539b3baacfce570ffedd9c0c81677d8e253876e0b3681726ec5738bf5e",
+    "test/test_compile.py": "466bc9cc949c985b2d6e8864f79c232a036d8efd0429e3bb1653f14d3955995c",
+    "test/test_distributed.py": "922ecdb7c0afe282a8c2256eab5cfbc6b3ed245d9aec778370feccd8907c9477",
+    "test/test_functorch.py": "781824cb82726868d01fa41e60e07bf86a4ee0edaa4233687ea4ca2c2ba6bc08",
+    "test/test_fx.py": "ee69165e207e80eacb6fb74d26fd2ac2f79f697aad2086645a56f54b9e5b490a",
+    "test/test_h5.py": "a52e0456dde03264b38b5522372a6edba1a04e819fee591b50f21bc0e78a9270",
+    "test/test_memmap.py": "d163e27bc03edee57cc90eee7a6b794c0df71fda8d9cb3fe13a93539f62cd488",
+    "test/test_nn.py": "688223c1a8f9b1ca03f5c744b2a610685ad7bba7d70fdd2cb12e8da48b272724",
+    "test/test_tensorclass.py": "3ca35d8d5c0c98f75aa713b32f86b3faafe51b6d08568037c1997284415f25be",
+    "test/test_tensordict.py": "6eae50d53bfa819a18c72a63bb5e6abb3b81c1a871bd22fdc1a2c48775ea52b3",
+    "test/test_utils.py": "3abed05d8948c5ea588a903f0ea06b3978e73529393a836f235c6b5525f131d5"
+  }
+}

@@ -4,14 +4,14 @@
   "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
   "package_version": "2.0.0.dev1",
   "test_command": "python tools/run_host_tests.py",
-  "passed": 67,
+  "passed": 110,
   "skipped": 5,
   "skip_reason": "External independent oracle bootstrap not available; set JITTOR_VERL_ORACLE_BOOTSTRAP to enable those checks.",
   "runtime_files_excluded": [
     "tests/test_jagged_rebuild_cuda.py"
   ],
   "device_execution": false,
-  "raw_log_sha256": "ac08b7248a92779853d53986e81ca8e6b8dcd529c49bd2f4454ea95550535b90",
+  "raw_log_sha256": "f77605b0cbac3dea6daba8de9a466856b900230d07901ab51d4fc0003ce023cb",
   "runtime_source_sha256": {
     "jittor_tensordict/__init__.py": "9ad17f4f782e91350bda9f19b9e0b5364e6afb850a7be197bcd7d72b8c5cd0fd",
     "jittor_tensordict/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
@@ -21,5 +21,19 @@
   "test_fixture_sha256": {
     "tests/_td_v010_rebuild_fixture.py": "616a03bb8e5e9099001d18a749919ae73eb8959cdc9a7bf488ff35fe7c5cce42",
     "tests/_td_v010_transport_fixture.py": "5d97b1ed5a9b993ab1becb0b1aa812d9b81ef34dd5e0e3f6da64a189d064e537"
-  }
+  },
+  "validation_scope": "Adapter fixture contracts and workflow negative controls; no official tensor test or benchmark execution.",
+  "workflow_tool_sha256": {
+    "tests/test_support_evidence.py": "b5dac3a6252c5fc5a28475a883bd5d581a957aefc734785265ca954b1bd80021",
+    "tests/test_workflow_tools.py": "9878d715b95e211b77d53eba973039ef8f15182359f34ca929e4634695946c92",
+    "tools/benchmark.py": "b5aec7711ea501dd6355b4eea6dc3ae4caf311b5c67a3092ada03002ae5001bb",
+    "tools/check_package.py": "03e7c2fa35f48c65ca03b509abd06816a6f644c05f143806c688bb9bccf514a2",
+    "tools/check_support.py": "bcc43b8e1af281571aaea97dd056adb9798ca496e8a41d3ec6051358a82f6b2c",
+    "tools/run_host_tests.py": "aed9822092f5b62fc973328e7caed90b615399d39d7de033a8ef48a4c4b34175",
+    "tools/run_upstream_tests.py": "e047c1cfe439bbb2e6102dd790fbc55ea06c083ddafcc4483d2943f9dcd7c8c2",
+    "tools/runtime_context.py": "0bed0e89ff60cb69c09f5cb9cce1603baf60189595429eb4708f6ab65d8e9d2e",
+    "tools/support_matrix.py": "1863817a30ab0357c7dd87e97e1056b2a68982e43ad87a8e07bf1d699db0ef7d",
+    "tools/upstream_inventory.py": "b8a52d1ce8b49a88a345f9ebfb6e3e80b78121971ecffe2d3843a9e9302c6f69"
+  },
+  "runtime_runs": {}
 }

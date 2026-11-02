@@ -1,14 +1,24 @@
 # 功能与芯片支持
 
-[English](support.en.md) · [首页](../README.md)
+[中文](support.md) · [English](support.en.md)
 
-host fixture 契约仅执行 Python 控制流，不做张量计算，因此不授予 CPU、CUDA、ROCm 或昇腾支持。当前数量和限制记录在[测试结果](../support/results.json)。
+这是唯一支持范围表，由范围与证据生成。官方能力发现目录不是验收结果，目录数量也不是支持率分母。
 
-| 场景 | host 覆盖 | CPU | CUDA | ROCm | 昇腾 |
+主机契约：110 通过、5 跳过；没有张量/设备执行。缺少外部独立 oracle bootstrap 的项目保持明确跳过。
+
+| 能力 | 主机证据 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 |---|---|---|---|---|---|
-| Private accepted-leaf registry and validators | fixture 契约 | 未验证 | 未验证 | 未验证 | 未验证 |
-| Detached packed reconstruction via public nested API | fixture 契约 | 未验证 | 未验证 | 未验证 | 未验证 |
-| Source-pinned pickle transport preserving storage metadata | fixture 契约 | 未验证 | 未验证 | 未验证 | 未验证 |
-| Opt-in verl position_ids reconstruction at axis2 | fixture 契约 | 未验证 | 未验证 | 未验证 | 未验证 |
+| 私有叶节点注册与校验 | 受控 fixture 契约通过 | 待验收 | 待验收 | 待验收 | 待验收 |
+| 公开 nested API 重建打包张量 | 受控 fixture 契约通过 | 待验收 | 待验收 | 待验收 | 待验收 |
+| 固定源码的合并存储传输 | 受控 fixture 契约通过 | 待验收 | 待验收 | 待验收 | 待验收 |
+| 轴 2 position_ids 传输 | 受控 fixture 契约通过 | 待验收 | 待验收 | 待验收 | 待验收 |
+| 批次索引与复制 | 工具负向测试；数值待验收 | 待验收 | 待验收 | 待验收 | 待验收 |
+| 字段选择与复制 | 工具负向测试；数值待验收 | 待验收 | 待验收 | 待验收 | 待验收 |
+| 两个 batch 堆叠 | 工具负向测试；数值待验收 | 待验收 | 待验收 | 待验收 | 待验收 |
+| 精选官方容器与工具测试 | 工具负向测试；数值待验收 | 待验收 | 待验收 | 待验收 | 待验收 |
 
-每项设备声明都需要确切的上游、框架、插件提交，硬件、模型与精度，真实执行的测试及独立参考。缺硬件时保持未验证。可选外部 oracle bootstrap 不随本仓发行，显式提供前相关测试保持可见跳过。目前不声明完整 PPO/GRPO、模型训练、多卡扩展或速度支持。
+每个已验收单元格都要求框架/集成/上游源码匹配、真实平台、零 fallback 增量、每个要求节点完整通过，以及独立 PyTorch 对照和数值断言审查。单卡结论不能扩展为整个芯片家族。
+
+[Testing / 测试](testing.md) · [Capability discovery / 能力目录](upstream-guide.md) · [Benchmarks / 测速](benchmarks.md)
+
+先更新范围和真实证据，再执行 `python tools/support_matrix.py --update`。主机通过不自动提升设备状态；字段格式见 support 记录说明。

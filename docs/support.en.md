@@ -1,14 +1,24 @@
 # Feature and hardware support
 
-[中文](support.md) · [README](../README.en.md)
+[中文](support.md) · [English](support.en.md)
 
-Host fixture contracts exercise Python control flow without tensor computation. They do not grant CPU, CUDA, ROCm or Ascend support. Current counts and limitations are maintained in [results](../support/results.json).
+This is the sole support matrix, generated from scope and evidence. Official capability discovery is not acceptance or a support-rate denominator.
 
-| Scenario | Host coverage | CPU | CUDA | ROCm | Ascend |
+Host contracts: 110 passed, 5 skipped; no tensor/device execution. Missing external oracle bootstrap remains an explicit skip.
+
+| Capability | Host evidence | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 |---|---|---|---|---|---|
-| Private accepted-leaf registry and validators | Fixture contracts | Unverified | Unverified | Unverified | Unverified |
-| Detached packed reconstruction via public nested API | Fixture contracts | Unverified | Unverified | Unverified | Unverified |
-| Source-pinned pickle transport preserving storage metadata | Fixture contracts | Unverified | Unverified | Unverified | Unverified |
-| Opt-in verl position_ids reconstruction at axis2 | Fixture contracts | Unverified | Unverified | Unverified | Unverified |
+| Private accepted-leaf registry and validators | fixture_subset_passed | unverified | unverified | unverified | unverified |
+| Detached packed reconstruction via public nested API | fixture_subset_passed | unverified | unverified | unverified | unverified |
+| Source-pinned pickle transport preserving storage metadata | fixture_subset_passed | unverified | unverified | unverified | unverified |
+| Opt-in verl position_ids reconstruction at axis2 | fixture_subset_passed | unverified | unverified | unverified | unverified |
+| Batch indexing and clone microbenchmark | tool_negative_controls_only; numerical execution unverified | unverified | unverified | unverified | unverified |
+| Field selection and clone microbenchmark | tool_negative_controls_only; numerical execution unverified | unverified | unverified | unverified | unverified |
+| Stack two batches microbenchmark | tool_negative_controls_only; numerical execution unverified | unverified | unverified | unverified | unverified |
+| Selected official container/utility tests | tool_negative_controls_only; numerical execution unverified | unverified | unverified | unverified | unverified |
 
-Every device claim requires exact upstream/framework/plugin commits, hardware, model/dtype, real executed tests and an independent reference. Missing hardware stays unverified. The optional external oracle bootstrap is not bundled: its checks remain visible skips until explicitly supplied. No complete PPO/GRPO, model training, distributed scaling or speed claim is made.
+Each accepted cell requires matching framework/integration/upstream identity, physical platform, zero fallback delta, full successful lifecycle of every required node and a separate PyTorch oracle with reviewed numerical assertions. Hardware-specific exceptions remain scoped.
+
+[Testing / 测试](testing.en.md) · [Capability discovery / 能力目录](upstream-guide.en.md) · [Benchmarks / 测速](benchmarks.en.md)
+
+Update scope and actual evidence, then run `python tools/support_matrix.py --update`. Host tests never automatically grant device support. See the support record schema.
