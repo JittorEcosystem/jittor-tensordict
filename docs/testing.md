@@ -60,3 +60,17 @@ CUDA oracle；该协议尚不接受 ROCm/NPU。主机测试只证明错误证据
 数值或设备支持。迁移不会把旧记录改成新验收；完整协议实际通过后再更新支持证据。
 
 验收前为每个任务选择可运行的代表脚本/配置，记录脚本、模型/checkpoint 修订与规模、dtype、真实 device、数值容差和目标等级（L1–L4）；与同配置的独立原生 PyTorch 参考对拍，仅记录实测范围及相关输出/梯度/状态。无需跑完该目录所有脚本或模型变体；未选变体、现有硬件无法运行的模型（如 DeepSeek V4）保持未验证，不算失败。任务单元格标“部分”表示覆盖范围有限，不表示已验收代表配置失败，也不能外推到其它模型、脚本或芯片。纯容器教程无需模型 checkpoint：应明确注明不适用，并记录数据形状与操作范围。
+
+### 重新核验已保存的组件证据
+
+在原始集成与核心提交的干净 checkout 中，保留原始数组、JSON、固定上游 checkout、wheel 与两个解释器的实际安装目录：
+
+```bash
+python tools/protocol/collect_component_scorecard.py --jittor-source "$JITTOR_SOURCE" \
+  --upstream "tensordict=$UPSTREAM" --wheel "tensordict=$WHEEL" \
+  --run "tensordict=$MEASUREMENTS" --platform "cpu=$PLATFORM_JSON" \
+  --baseline "$INTEGRATION_SHA" --report docs/testing.md \
+  --command "$ORIGINAL_COMMAND" --output "$STATE/revalidated.json"
+```
+
+该入口重新校验来源、原始数值、完整阶段与独立进程；缺文件、重复输入、错误提交或损坏数据均失败，且不覆盖旧输出。结果只接受本仓固定组件，使用真实的 `evidence.gate.entrypoint` / `case` / `device` 标识，不是官方 pytest 节点，也不自动升级支持表。
