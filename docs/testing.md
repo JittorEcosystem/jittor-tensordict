@@ -25,6 +25,8 @@ python tools/run_upstream_tests.py --backend torch --device cpu --suite utilitie
 
 固定版本的 TensorDict 教程平铺在 `tutorials/sphinx_tuto/` 下，没有独立任务子目录。因此每篇教程保留各自主题（如 `tensordict_memory`、`tensorclass_fashion`）及固定脚本链接，不将无关主题全部合并成 Sphinx 目录一行。脚本身份与证据保留在 `scope.json.upstream_features` 的 `group=examples` 项中。
 
+验收前为每个任务选择可运行的代表脚本/配置，记录脚本、模型/checkpoint 修订与规模、dtype、真实 device、数值容差和目标等级（L1–L4）；与同配置的独立原生 PyTorch 参考对拍，仅记录实测范围及相关输出/梯度/状态。无需跑完该目录所有脚本或模型变体；未选变体、现有硬件无法运行的模型（如 DeepSeek V4）保持未验证，不算失败。任务单元格标“部分”表示覆盖范围有限，不表示已验收代表配置失败，也不能外推到其它模型、脚本或芯片。纯容器教程无需模型 checkpoint：应明确注明不适用，并记录数据形状与操作范围。
+
 主仓迁入的三项 TensorDict CUDA 回归位于 `tests/test_dense_cuda.py`，用 `JITTOR_TORCH_SHIM=1 python -m pytest --runtime tests/test_dense_cuda.py` 显式执行。缺少 CUDA 或依赖会失败；迁移本身不代表新增硬件验收。
 
 ## 完整固定组件协议

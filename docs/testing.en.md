@@ -25,6 +25,8 @@ The support page aggregates official tests into the **Unit tests** row. Full mod
 
 The pinned TensorDict tutorials are flat files under `tutorials/sphinx_tuto/`, not separate task directories. Each tutorial keeps its own topic (such as `tensordict_memory` or `tensorclass_fashion`) and pinned script link, instead of merging unrelated topics into one Sphinx directory row. Script identities and evidence remain in `scope.json.upstream_features` where `group=examples`.
 
+Before validation, select a runnable representative script/configuration for each task. Record the script, model/checkpoint revision and size, dtype, actual device, numerical tolerances and target level (L1–L4); compare against an independent native PyTorch reference with matching configuration. Record only the measured scope and relevant outputs/gradients/state. The task does not require every script or model variant to run: unselected variants and models beyond available hardware (such as DeepSeek V4) remain unverified and are not failures. A partial task cell denotes coverage limits, not failure of the accepted representative configuration; do not extend its result to other models, scripts or chips. Container-only tutorials need no model checkpoint: explicitly record that it is not applicable and state their data shapes and operation scope instead.
+
 Three TensorDict CUDA regressions migrated from core live in `tests/test_dense_cuda.py`. Run explicitly with `JITTOR_TORCH_SHIM=1 python -m pytest --runtime tests/test_dense_cuda.py`. Missing CUDA or dependencies fail; migration grants no new hardware acceptance.
 
 ## Complete fixed component protocol

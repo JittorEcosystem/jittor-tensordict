@@ -8,7 +8,7 @@ Recorded Jittor official-test runs: 0; fully passed node/hardware combinations: 
 
 [Test scope and reproducible commands](testing.en.md) · `python tools/run_host_tests.py`
 
-Local host contracts: 162 passed, 5 skipped; no tensor/device execution.
+Local host contracts: 163 passed, 5 skipped; no tensor/device execution.
 
 ## Acceptance criteria
 
@@ -47,6 +47,8 @@ Unit tests are aggregated into one row; example tasks follow in the same table, 
 | [tensordict_slicing](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_slicing.py) | unverified | unverified | unverified | unverified |
 
 Example task rows link to pinned upstream directories. Flat tutorials without separate task directories remain individual topics. Script identities, evidence and limitations remain in the [testing records](testing.en.md). A passing variant does not accept every script, model or hardware combination in the task.
+
+For each task, select a runnable representative configuration before testing and record its script, checkpoint/model size, dtype, device, tolerances and target acceptance level. Compare Jittor with an independent native reference under the same configuration. Acceptance does not require every script in the directory. Unselected variants or hardware-unavailable large models remain unverified, not failed; partial describes limited coverage, not failure of an accepted representative configuration.
 
 
 Unit-test evidence remains bounded by its recorded nodes and hardware. Any accepted subset is partial here, even when every module has some evidence; a full-suite pass requires complete collection and execution evidence. Module/node mappings and limitations are linked from the testing guide. Host tests and native PyTorch runs never promote this row.
