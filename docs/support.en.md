@@ -8,7 +8,7 @@ Recorded Jittor official-test runs: 0; fully passed node/hardware combinations: 
 
 [Test scope and reproducible commands](testing.en.md) · `python tools/run_host_tests.py`
 
-Local host contracts: 151 passed, 5 skipped; no tensor/device execution.
+Local host contracts: 160 passed, 5 skipped; no tensor/device execution.
 
 ## Acceptance criteria
 
@@ -27,29 +27,13 @@ Status meanings: **supported** is bounded by linked evidence; **partial** has ex
 
 For TensorDict, compare keys, shapes, dtypes, values, aliases/mutations and relevant container state. Storage/memmap/serialization claims require persistence and reload checks; no logits are required for container-only operations. Gradients apply only to differentiable operations.
 
-## Official tests
+## Tests and examples
 
-10 original test modules. Each row is a test target, not evidence that every parameterized node or device has passed.
+Unit tests are aggregated into one row; each executable example follows in the same table. Source discovery is not runtime acceptance.
 
-| Test / example and original path | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
+| Test / example | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 |---|---|---|---|---|
-| [test/test_compile.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/test/test_compile.py) | unverified | unverified | unverified | unverified |
-| [test/test_distributed.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/test/test_distributed.py) | unverified | unverified | unverified | unverified |
-| [test/test_functorch.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/test/test_functorch.py) | unverified | unverified | unverified | unverified |
-| [test/test_fx.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/test/test_fx.py) | unverified | unverified | unverified | unverified |
-| [test/test_h5.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/test/test_h5.py) | unverified | unverified | unverified | unverified |
-| [test/test_memmap.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/test/test_memmap.py) | unverified | unverified | unverified | unverified |
-| [test/test_nn.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/test/test_nn.py) | unverified | unverified | unverified | unverified |
-| [test/test_tensorclass.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/test/test_tensorclass.py) | unverified | unverified | unverified | unverified |
-| [test/test_tensordict.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/test/test_tensordict.py) | unverified | unverified | unverified | unverified |
-| [test/test_utils.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/test/test_utils.py) | unverified | unverified | unverified | unverified |
-
-## Official examples
-
-11 original example/tutorial scripts with execution entries. Follow each pinned source for dependencies, assets and launch arguments; source discovery does not prove a successful run. Configuration files, helpers and documentation are not standalone acceptance rows.
-
-| Test / example and original path | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
-|---|---|---|---|---|
+| [Unit tests](testing.en.md) | unverified | unverified | unverified | unverified |
 | [tutorials/sphinx_tuto/data_fashion.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/data_fashion.py) | unverified | unverified | unverified | unverified |
 | [tutorials/sphinx_tuto/export.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/export.py) | unverified | unverified | unverified | unverified |
 | [tutorials/sphinx_tuto/streamed_tensordict.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/streamed_tensordict.py) | unverified | unverified | unverified | unverified |
@@ -61,6 +45,8 @@ For TensorDict, compare keys, shapes, dtypes, values, aliases/mutations and rele
 | [tutorials/sphinx_tuto/tensordict_preallocation.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_preallocation.py) | unverified | unverified | unverified | unverified |
 | [tutorials/sphinx_tuto/tensordict_shapes.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_shapes.py) | unverified | unverified | unverified | unverified |
 | [tutorials/sphinx_tuto/tensordict_slicing.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_slicing.py) | unverified | unverified | unverified | unverified |
+
+Unit-test evidence remains bounded by its recorded nodes and hardware. Any accepted subset is partial here, even when every module has some evidence; a full-suite pass requires complete collection and execution evidence. Module/node mappings and limitations are linked from the testing guide. Host tests and native PyTorch runs never promote this row.
 
 Local adapter/tool contracts and evidence schemas belong in the [maintenance record](../support/README.en.md). They do not grant support to official tests or examples.
 

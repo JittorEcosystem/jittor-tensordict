@@ -4,14 +4,14 @@
   "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
   "package_version": "2.0.0.dev1",
   "test_command": "python tools/run_host_tests.py",
-  "passed": 151,
+  "passed": 160,
   "skipped": 5,
   "skip_reason": "External independent oracle bootstrap not available; set JITTOR_VERL_ORACLE_BOOTSTRAP to enable those checks.",
   "runtime_files_excluded": [
     "tests/test_jagged_rebuild_cuda.py"
   ],
   "device_execution": false,
-  "raw_log_sha256": "52d022251fca8e0dc3503d96526cfc3a6902755f20d1b0b590ce1e213d6ac88b",
+  "raw_log_sha256": "e15489e6baa3dc03a71c6b0d1ac4fe69e3e6def4f2a17716c2964cdf90080372",
   "runtime_source_sha256": {
     "jittor_tensordict/__init__.py": "9ad17f4f782e91350bda9f19b9e0b5364e6afb850a7be197bcd7d72b8c5cd0fd",
     "jittor_tensordict/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
@@ -22,9 +22,9 @@
     "tests/_td_v010_rebuild_fixture.py": "616a03bb8e5e9099001d18a749919ae73eb8959cdc9a7bf488ff35fe7c5cce42",
     "tests/_td_v010_transport_fixture.py": "5d97b1ed5a9b993ab1becb0b1aa812d9b81ef34dd5e0e3f6da64a189d064e537"
   },
-  "validation_scope": "Adapter fixture contracts and workflow negative controls; no official tensor test or benchmark execution.",
+  "validation_scope": "Host adapter fixture contracts and workflow checks only; no official tensor or benchmark execution. Committed repository inputs verified in an isolated copy; unrelated uncommitted files excluded.",
   "workflow_tool_sha256": {
-    "tests/test_feature_scope.py": "120552bc40b5c6a6deceb83b7477bd9553ff25f8fd2f8cd29f6a7eb0da551b81",
+    "tests/test_feature_scope.py": "c19c06754b3a646625b691446b38416f71c62522444285835ee2c277f625493d",
     "tests/test_support_evidence.py": "27047ef14a079c1ef597df5d532f1b274a0582a18a5123d02882b056344e752e",
     "tests/test_workflow_tools.py": "fcbd3c42470c0c5000aad69083ea7774d77d53c08a6599df339274508a9560d6",
     "tools/benchmark.py": "b5aec7711ea501dd6355b4eea6dc3ae4caf311b5c67a3092ada03002ae5001bb",
@@ -34,10 +34,10 @@
     "tools/run_host_tests.py": "aed9822092f5b62fc973328e7caed90b615399d39d7de033a8ef48a4c4b34175",
     "tools/run_upstream_tests.py": "e047c1cfe439bbb2e6102dd790fbc55ea06c083ddafcc4483d2943f9dcd7c8c2",
     "tools/runtime_context.py": "8768f409492d0836e6ec678f96008967930ad63f2f590dcd3719094b2eb63622",
-    "tools/support_matrix.py": "7189433b798b06069cd7aee897179cafc32aa4b0f5b3faf5f1c7ae2888f92202",
+    "tools/support_matrix.py": "8db5c6a9c7e6580c071745bb0524821e29dcfb0885c36c1d6cf862cf8eb33fcc",
     "tools/upstream_inventory.py": "4f3e6629e4551a8b7f0d9373ee993c0b1f9857a0106fad3a08c5497af4899ba8",
     "tools/acceptance_text.py": "63ddf602ba575337eca466c71859c840c7f29f1d8f8bdc84fd546d52e64af333",
-    "tests/test_acceptance_text.py": "9813173b9e86082fd8c03270205af787825b393fe9b4a9ed6bbb3b5ecdf45d35"
+    "tests/test_acceptance_text.py": "81462b0f491ccf9c88279101c7eac774ab3995a9dd26d5f4d428bb58071a7a01"
   },
   "runtime_runs": {}
 }

@@ -8,7 +8,7 @@
 
 [测试范围与复现命令](testing.md) · `python tools/run_host_tests.py`
 
-本仓主机契约测试：151 通过、5 跳过；不代表张量或设备执行。
+本仓主机契约测试：160 通过、5 跳过；不代表张量或设备执行。
 
 ## 验收标准
 
@@ -27,29 +27,13 @@
 
 TensorDict 应对比 keys、shape、dtype、值、别名/修改行为及相关容器状态；storage、memmap、序列化能力还需持久化和重新加载检查。纯容器操作不强求 logits；只有可微操作要求梯度对齐。
 
-## 官方测试
+## 测试与示例
 
-10 个原始测试模块。每行是测试目标，不表示其中所有参数化节点或设备均已通过。
+单测汇总为一行，具体可执行示例在同一表内逐项列出。发现入口不代表运行验收。
 
-| 测试 / 示例及原始路径 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
+| 测试 / 示例 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 |---|---|---|---|---|
-| [test/test_compile.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/test/test_compile.py) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [test/test_distributed.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/test/test_distributed.py) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [test/test_functorch.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/test/test_functorch.py) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [test/test_fx.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/test/test_fx.py) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [test/test_h5.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/test/test_h5.py) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [test/test_memmap.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/test/test_memmap.py) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [test/test_nn.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/test/test_nn.py) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [test/test_tensorclass.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/test/test_tensorclass.py) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [test/test_tensordict.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/test/test_tensordict.py) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [test/test_utils.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/test/test_utils.py) | 未验证 | 未验证 | 未验证 | 未验证 |
-
-## 官方示例
-
-11 个具有执行入口的官方示例/教程脚本。依赖、资源和启动参数以固定原件为准；发现入口不代表已经运行成功。配置、辅助模块与普通文档不单列为验收项。
-
-| 测试 / 示例及原始路径 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
-|---|---|---|---|---|
+| [单测](testing.md) | 未验证 | 未验证 | 未验证 | 未验证 |
 | [tutorials/sphinx_tuto/data_fashion.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/data_fashion.py) | 未验证 | 未验证 | 未验证 | 未验证 |
 | [tutorials/sphinx_tuto/export.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/export.py) | 未验证 | 未验证 | 未验证 | 未验证 |
 | [tutorials/sphinx_tuto/streamed_tensordict.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/streamed_tensordict.py) | 未验证 | 未验证 | 未验证 | 未验证 |
@@ -61,6 +45,8 @@ TensorDict 应对比 keys、shape、dtype、值、别名/修改行为及相关�
 | [tutorials/sphinx_tuto/tensordict_preallocation.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_preallocation.py) | 未验证 | 未验证 | 未验证 | 未验证 |
 | [tutorials/sphinx_tuto/tensordict_shapes.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_shapes.py) | 未验证 | 未验证 | 未验证 | 未验证 |
 | [tutorials/sphinx_tuto/tensordict_slicing.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_slicing.py) | 未验证 | 未验证 | 未验证 | 未验证 |
+
+单测证据只覆盖已记录的节点与硬件。已验收子集在此汇总为“部分”，即使每个模块都有少量证据，也不能推导整套单测通过；完整验收需要完整收集与执行证据。模块/节点映射及限制见测试页入口。主机契约与原生 PyTorch 运行不会提升此行状态。
 
 本仓 adapter/工具契约与证据字段保留在[维护记录](../support/README.md)，不据此提升官方测试或示例的支持状态。
 
