@@ -24,3 +24,5 @@ python tools/run_upstream_tests.py --backend torch --device cpu --suite utilitie
 支持页将官方测试汇总为一行 **单测**。完整模块路径、逐设备状态、节点映射与限制保留在 [`scope.json` 的 `upstream_features`（`group=tests`）](../support/scope.json)，执行证据保留在 [`results.json` 的 `runtime_runs`](../support/results.json)。可用 `--node` 选择模块或参数化节点；模块内有已验收节点不代表其完整收集范围均通过。
 
 固定版本的 TensorDict 教程平铺在 `tutorials/sphinx_tuto/` 下，没有独立任务子目录。因此每篇教程保留各自主题（如 `tensordict_memory`、`tensorclass_fashion`）及固定脚本链接，不将无关主题全部合并成 Sphinx 目录一行。脚本身份与证据保留在 `scope.json.upstream_features` 的 `group=examples` 项中。
+
+验收前为每个任务选择可运行的代表脚本/配置，记录脚本、模型/checkpoint 修订与规模、dtype、真实 device、数值容差和目标等级（L1–L4）；与同配置的独立原生 PyTorch 参考对拍，仅记录实测范围及相关输出/梯度/状态。无需跑完该目录所有脚本或模型变体；未选变体、现有硬件无法运行的模型（如 DeepSeek V4）保持未验证，不算失败。任务单元格标“部分”表示覆盖范围有限，不表示已验收代表配置失败，也不能外推到其它模型、脚本或芯片。纯容器教程无需模型 checkpoint：应明确注明不适用，并记录数据形状与操作范围。
