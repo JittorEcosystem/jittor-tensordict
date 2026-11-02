@@ -621,5 +621,18 @@
       "source": "tensordict/nn/__init__.py",
       "implementation": "tensordict/nn/__init__.py"
     }
+  ],
+  "runnable_examples": [
+    "tutorials/sphinx_tuto/data_fashion.py",
+    "tutorials/sphinx_tuto/export.py",
+    "tutorials/sphinx_tuto/streamed_tensordict.py",
+    "tutorials/sphinx_tuto/tensorclass_fashion.py",
+    "tutorials/sphinx_tuto/tensorclass_imagenet.py",
+    "tutorials/sphinx_tuto/tensordict_keys.py",
+    "tutorials/sphinx_tuto/tensordict_memory.py",
+    "tutorials/sphinx_tuto/tensordict_module.py",
+    "tutorials/sphinx_tuto/tensordict_preallocation.py",
+    "tutorials/sphinx_tuto/tensordict_shapes.py",
+    "tutorials/sphinx_tuto/tensordict_slicing.py"
   ]
 }

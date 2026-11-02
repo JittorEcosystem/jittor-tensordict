@@ -4,7 +4,7 @@
   "commit": "c34264a58b12471dc3e2913ea586b32431872d4c",
   "version": "0.10.0",
   "test_directory": "test",
-  "snapshot_scope": "Complete upstream test directory plus root test configuration/license; not a full source checkout. Default suite is a selected subset. Tests requiring omitted external assets or services need an explicit upstream environment.",
+  "snapshot_scope": "Complete upstream test directory, original example/tutorial scripts and root test configuration/license; not a full source checkout. Example dependencies and assets may require the pinned upstream checkout. Default tests are a selected subset.",
   "files_sha256": {
     "LICENSE": "c5d8d2e3fc64f88c272ee2050af4d84e5f58f1a5d17a3aa99a47b77466a6fe72",
     "catalog/tensordict/__init__.py": "a3a81b3974bc6c75b3b619e84996400ed907f4b235a8251abbc23514666e5a17",
@@ -30,7 +30,19 @@
     "test/test_nn.py": "688223c1a8f9b1ca03f5c744b2a610685ad7bba7d70fdd2cb12e8da48b272724",
     "test/test_tensorclass.py": "3ca35d8d5c0c98f75aa713b32f86b3faafe51b6d08568037c1997284415f25be",
     "test/test_tensordict.py": "6eae50d53bfa819a18c72a63bb5e6abb3b81c1a871bd22fdc1a2c48775ea52b3",
-    "test/test_utils.py": "3abed05d8948c5ea588a903f0ea06b3978e73529393a836f235c6b5525f131d5"
+    "test/test_utils.py": "3abed05d8948c5ea588a903f0ea06b3978e73529393a836f235c6b5525f131d5",
+    "tutorials/dummy.py": "f7cfd1e9b7261db2864ff2fb4ca87400fc740e89fd1b948f6bb757584aef1878",
+    "tutorials/sphinx_tuto/data_fashion.py": "7adc2eab21fd8041e06284f643a7c31ee638448f548f571c9a974f3e8304df3e",
+    "tutorials/sphinx_tuto/export.py": "54d1e93262eda3ae9785fe566daecf050954f5eb310b5b67ed7ef12074adbeea",
+    "tutorials/sphinx_tuto/streamed_tensordict.py": "376bfc7ce20c2a6cf19d030940a7c6fb553d3b4b2603b9536e0cccfa745809ec",
+    "tutorials/sphinx_tuto/tensorclass_fashion.py": "e0dbcd6e118d40ee5ea6a09f6781c18d6c247a185e26587da86bbaabb070c42e",
+    "tutorials/sphinx_tuto/tensorclass_imagenet.py": "70d3031c4ceff602e99b6dafc341a7aca0eebcf45d3a7f9cd3872667ca4954a9",
+    "tutorials/sphinx_tuto/tensordict_keys.py": "fb0f1b3bd1c9b88b006ae54e0209b9d895ca41897a279a5b3046392a4986bd78",
+    "tutorials/sphinx_tuto/tensordict_memory.py": "f7e9ed6445bc7b93267a640c4e07fcb91f8926d9327026e4fa923583b327ab18",
+    "tutorials/sphinx_tuto/tensordict_module.py": "0b884c0ff2fc9ec79452c51f3de0198cc80379c507b3bd2844afb82e339d1445",
+    "tutorials/sphinx_tuto/tensordict_preallocation.py": "915fbd45e78a14a1c425080b263cb30a26363ff8f5e82e758d65136ab3832fbe",
+    "tutorials/sphinx_tuto/tensordict_shapes.py": "87e85a4959f63508be46fd6ff20dedc365228b166ce79df7ef38e6403ad14c6d",
+    "tutorials/sphinx_tuto/tensordict_slicing.py": "397ced16def5c40c4fe7a78c2901bf4fbec1f162e4a2e332aa6dc3c911a7070b"
   },
   "catalog_inputs": [
     "tensordict/__init__.py",

@@ -12,10 +12,10 @@
 
 执行 `python tools/check_support.py` 后 `python tools/support_matrix.py --update` 生成唯一双语支持表；CI 检查生成表没有漂移。真实硬件证据保留原始外部报告，Git 只保留审查后的精简记录。
 
-## 官方功能与适配契约
+## 官方测试与示例
 
-`scope.json.upstream_features` 是从固定版本公开 `__all__`、源码入口和官方教程自动发现的用户功能；`cases` 继续保留本仓 adapter/tool 契约。两部分共用证据校验，发现功能不授予任何设备支持。`upstream-catalog.json.public_exports` 记录 root/nn 公开符号和声明/实现路径；两份原始入口源码在快照 `catalog/` 内受完整哈希锁保护。
+`scope.json.upstream_features` 只列官方测试模块与有执行入口的示例/教程脚本。稳定 id 包含完整源码路径，避免同名文件混淆。原始脚本逐字节保留在快照中；`runnable_examples` 根据执行入口生成，不把 YAML、配置与声明当成可执行示例。发现入口不代表运行验收。
 
-运行 `python tools/upstream_inventory.py --write-catalog` 再运行 `python tools/support_matrix.py --update`。新增公开符号、模块或教程会加入待验收行；现有证据保留，消失条目要求显式审查后处理。CI 默认检查模式拒绝遗漏或过期的官方行，并检查双语表一致。能力/API/指南可交叉，条目数不是支持率，也不等于官方测试数量。
+`cases` 保留维护者需要的本仓 adapter/工具契约并继续校验证据，但不在用户支持页重复展开。现有执行记录原样保留，本次整理不提升任何设备状态。
 
-已验收或部分验收条目的 sources、discovery_ids 或公开 symbols 改变时，刷新会拒绝自动沿用结论，必须显式复核；未验收条目可以更新来源，但不会提升状态。
+运行 `python tools/upstream_inventory.py --write-catalog`，再运行 `python tools/support_matrix.py --update`。新目标默认未验证；既有证据保留，消失的目标须显式审查。CI 拒绝遗漏或过期的双语表。API 导出、算法注册等其它发现维度仅为维护元数据，不作为支持声明。

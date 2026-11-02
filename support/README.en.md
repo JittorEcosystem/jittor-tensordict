@@ -12,10 +12,10 @@ A supported/partial claim requires kind=official-tests, backend=jittor, device/p
 
 Run `python tools/check_support.py`, then `python tools/support_matrix.py --update` to regenerate the unique bilingual matrix. CI rejects drift. Keep full raw reports externally; commit only reviewed compact evidence.
 
-## Official capabilities and adapter contracts
+## Official tests and examples
 
-`scope.json.upstream_features` contains user-facing candidates discovered from pinned public `__all__` declarations, source entry points and official tutorials. `cases` retains local adapter/tool contracts. Both use the same evidence validation; discovery grants no device support. `upstream-catalog.json.public_exports` records root/nn exports with declaration/implementation paths. The two unchanged entry-point source files under snapshot `catalog/` are covered by the full hash lock.
+`scope.json.upstream_features` contains only official test modules and executable example/tutorial scripts. IDs retain the complete source path, so similarly named files remain distinct. Original scripts are preserved byte-for-byte in the snapshot; `runnable_examples` is derived from execution entries, not YAML/config files or declarations. Source discovery is not runtime acceptance.
 
-Run `python tools/upstream_inventory.py --write-catalog`, then `python tools/support_matrix.py --update`. New public symbols, modules and guides become pending rows; existing evidence is preserved and disappeared rows require explicit review. CI check mode rejects missing/stale official rows and bilingual drift. Capabilities, APIs and guides overlap: row counts are neither support percentages nor official test counts.
+`cases` retains local adapter/tool contracts for maintainers and remains subject to evidence validation, but is not rendered as duplicate user-facing support rows. Existing results are retained unchanged; this reorganization grants no device support.
 
-If an accepted or partially accepted row changes sources, discovery_ids or public symbols, refresh refuses to carry forward acceptance without explicit review. Pending rows can refresh metadata but are never promoted.
+Run `python tools/upstream_inventory.py --write-catalog`, then `python tools/support_matrix.py --update`. Newly discovered targets start unverified. Existing evidence is retained; removed targets require explicit review. CI rejects missing rows and stale bilingual pages. API exports, registrations and other discovery axes remain maintenance metadata, not support claims.

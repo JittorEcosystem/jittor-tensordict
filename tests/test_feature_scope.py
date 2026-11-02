@@ -13,30 +13,58 @@ def inputs():
     return (json.loads((ROOT/'support/upstream-catalog.json').read_text()),
             json.loads((ROOT/'upstream/snapshot/source-tree.json').read_text()))
 
-def test_discovery_has_unique_source_backed_bilingual_rows():
-    catalog,paths=inputs();rows=feature_inventory.discover(catalog,paths)
-    assert len({row['id'] for row in rows})==len(rows)
-    assert all(row['sources'] and set(row['sources'])<=set(paths) for row in rows)
-    assert all(row['description_zh'] and row['description_en'] and row['group'] in feature_inventory.GROUP_TITLES for row in rows)
-    assert set(feature_inventory.GROUP_TITLES)<=set(row['group'] for row in rows)
-    discovered={symbol for row in rows for symbol in row.get('symbols',[])}
-    assert discovered=={entry['namespace']+'.'+entry['name'] for entry in catalog['public_exports']}
-    assert 'tensordict.TensorClass' in discovered and 'tensordict.tensorclass' in discovered
+def test_discovery_contains_only_tests_and_runnable_examples():
+    catalog, paths = inputs()
+    rows = feature_inventory.discover(catalog, paths)
+    assert len({row['id'] for row in rows}) == len(rows)
+    assert {row['sources'][0] for row in rows if row['group'] == 'tests'} == set(catalog['official_test_files'])
+    assert {row['sources'][0] for row in rows if row['group'] == 'examples'} == set(catalog['runnable_examples'])
+    assert all(row['sources'] and set(row['sources']) <= set(paths) for row in rows)
+    assert all(row['description_zh'] and row['description_en'] for row in rows)
+    assert all(row['group'] in ('tests', 'examples') for row in rows)
+    assert all(row['sources'][0].endswith(('.py', '.sh')) for row in rows)
 
-def test_new_export_creates_pending_row():
-    catalog,paths=inputs();scope=support_matrix.refresh_features({'cases':[]},catalog,paths)
-    changed=copy.deepcopy(catalog);changed['public_exports'].append(dict(namespace='tensordict',name='FutureAPI',source='tensordict/__init__.py',implementation='tensordict/base.py'))
-    refreshed=support_matrix.refresh_features(scope,changed,paths)
-    new=[row for row in refreshed['upstream_features'] if row['id'] not in {old['id'] for old in scope['upstream_features']}]
-    assert len(new)==1 and set(new[0]['backends'].values())=={'unverified'}
-    assert new[0]['test_nodes']==[] and new[0]['runtime_evidence']=={}
 
-@pytest.mark.parametrize('source',['tensordict/future_module.py','tensordict/nn/future_network.py','docs/source/future_feature.rst','tutorials/sphinx_tuto/future_example.py'])
-def test_new_official_entry_is_not_silently_omitted(source):
-    catalog,paths=inputs();scope=support_matrix.refresh_features({'cases':[]},catalog,paths)
-    refreshed=support_matrix.refresh_features(scope,catalog,paths+[source])
-    added=[row for row in refreshed['upstream_features'] if source in row['sources']]
-    assert added and all(set(row['backends'].values())=={'unverified'} for row in added)
+def test_new_test_creates_pending_row_without_borrowing_evidence():
+    catalog, paths = inputs()
+    scope = support_matrix.refresh_features({'cases': []}, catalog, paths)
+    changed = copy.deepcopy(catalog)
+    source = 'tests/test_future.py'
+    changed['official_test_files'].append(source)
+    refreshed = support_matrix.refresh_features(scope, changed, paths + [source])
+    new = [row for row in refreshed['upstream_features'] if row['id'] not in {old['id'] for old in scope['upstream_features']}]
+    assert len(new) == 1 and set(new[0]['backends'].values()) == {'unverified'}
+    assert not new[0]['test_nodes'] and not new[0]['runtime_evidence']
+
+
+def test_configuration_api_and_documentation_do_not_create_support_rows():
+    catalog, paths = inputs()
+    before = feature_inventory.discover(catalog, paths)
+    assert feature_inventory.discover(catalog, paths + ['examples/config.yaml', 'docs/feature.md', 'library/trainer.py']) == before
+
+
+@pytest.mark.parametrize('source, expected', [
+    ('# moved elsewhere\n', False),
+    ('def helper():\n    return 1\n', False),
+    ('logger = get_logger(__name__)\n', False),
+    ('if __name__ == "__main__":\n    main()\n', True),
+    ('trainer.train()\n', True),
+])
+def test_python_script_entry_excludes_helpers_and_placeholders(tmp_path, source, expected):
+    from upstream_inventory import runnable_script
+    path = tmp_path/'example.py'
+    path.write_text(source)
+    assert runnable_script(path) is expected
+
+
+def test_shell_launcher_array_is_an_execution_entry(tmp_path):
+    from upstream_inventory import runnable_script
+    path = tmp_path/'run.sh'
+    path.write_text('LAUNCH=(python3)\nPYTHONUNBUFFERED=1 "${LAUNCH[@]}" -m verl.trainer.main_ppo\n')
+    assert runnable_script(path)
+    path.write_text('# python main.py\nMODEL=example\n')
+    assert not runnable_script(path)
+
 
 def test_refresh_preserves_evidence_without_mutating_input():
     catalog,paths=inputs();scope=support_matrix.refresh_features({'cases':[]},catalog,paths)
@@ -66,7 +94,8 @@ def test_each_official_feature_and_limit_is_visible_in_both_languages():
         text=support_matrix.render(scope,results,english)
         for feature in scope['upstream_features']:assert feature['sources'][0] in text
         assert row['limitations'] in text
-        assert text.index('### Adapter')<text.index('## Official capability' if english else '## 官方能力')
+        assert '### Adapter' not in text
+        assert text.index('## Official tests' if english else '## 官方测试') < text.index('## Official examples' if english else '## 官方示例')
 
 def test_missing_official_row_fails_check_mode(tmp_path,monkeypatch):
     scope=json.loads((ROOT/'support/scope.json').read_text());scope['upstream_features'].pop()
@@ -91,7 +120,7 @@ def test_dynamic_public_exports_require_explicit_review(source):
 @pytest.mark.parametrize('field',['sources','discovery_ids','symbols'])
 def test_accepted_source_change_requires_explicit_review(field):
     catalog,paths=inputs();scope=support_matrix.refresh_features({'cases':[]},catalog,paths)
-    row=next(row for row in scope['upstream_features'] if row.get('symbols'))
+    row=scope['upstream_features'][0]
     row['backends']['cpu']='supported'
     row[field]=['different previously reviewed identity']
     with pytest.raises(ValueError,match='Accepted feature provenance changed'):
