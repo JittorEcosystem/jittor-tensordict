@@ -93,7 +93,7 @@ def test_each_official_feature_and_limit_is_visible_in_both_languages():
     for english in (False,True):
         text=support_matrix.render(scope,results,english)
         for feature in (item for item in scope['upstream_features'] if item['group'] == 'examples'):assert support_matrix.example_groups([feature])[0]['target'] in text
-        assert row['limitations'] in text
+        assert row['limitations'] in support_matrix.render_validation(scope,results,english)
         assert '### Adapter' not in text
         assert '| [Unit tests](testing.en.md)' in text if english else '| [单测](testing.md)' in text
         assert '## Official tests' not in text and '## 官方测试' not in text
@@ -138,16 +138,17 @@ def test_unverified_metadata_can_refresh_without_promotion():
 @pytest.mark.parametrize('statuses, expected', [
     ([], 'unverified'),
     (['unverified', 'unverified'], 'unverified'),
-    (['supported', 'unverified'], 'partial'),
-    (['supported', 'supported'], 'partial'),
-    (['partial', 'unsupported'], 'partial'),
+    (['supported', 'unverified'], 'unverified'),
+    (['supported', 'supported'], 'unverified'),
+    (['partial', 'unsupported'], 'unverified'),
     (['unsupported', 'unverified'], 'unverified'),
-    (['unsupported', 'unsupported'], 'unsupported'),
+    (['unsupported', 'unsupported'], 'unverified'),
     (['not_applicable', 'not_applicable'], 'not_applicable'),
 ])
 def test_aggregate_does_not_turn_bounded_module_passes_into_full_support(statuses, expected):
     rows = [dict(backends={'cuda': status}) for status in statuses]
-    assert support_matrix.aggregate_tests(rows, 'cuda') == expected
+    from validation_report import status
+    assert status(rows, 'cuda', {}) == expected
 
 
 def test_unit_tests_and_examples_share_one_table_without_module_rows():
@@ -195,7 +196,7 @@ def test_example_task_grouping_retains_variants_and_flat_topics():
     assert rows == before
 
 
-def test_grouped_example_uses_partial_for_bounded_variant_evidence():
+def test_grouped_example_never_uses_partial_without_execution_evidence():
     scope = json.loads((ROOT/'support/scope.json').read_text())
     results = json.loads((ROOT/'support/results.json').read_text())
     row = next(row for row in scope['upstream_features'] if row['group'] == 'examples')
@@ -204,19 +205,17 @@ def test_grouped_example_uses_partial_for_bounded_variant_evidence():
     for english in (False, True):
         lines = support_matrix.feature_sections(scope, results, english)
         line = next(line for line in lines if line.startswith('| [') and target + ')' in line)
-        assert ('partial' if english else '部分') in line
+        assert ('Unverified' if english else '未验证') in line
         assert ('supported' if english else '已验收') not in line
 
 
 
 def test_representative_acceptance_does_not_require_every_variant():
-    scope = json.loads((ROOT/'support/scope.json').read_text())
-    results = json.loads((ROOT/'support/results.json').read_text())
-    english = '\n'.join(support_matrix.feature_sections(scope, results, True))
-    chinese = '\n'.join(support_matrix.feature_sections(scope, results, False))
+    english = (ROOT/'docs/testing.en.md').read_text()
+    chinese = (ROOT/'docs/testing.md').read_text()
     assert 'does not require every script' in english
-    assert 'remain unverified, not failed' in english
-    assert '不要求跑完目录内所有脚本' in chinese
-    assert '不表示已验收的代表配置失败' in chinese
+    assert 'remain unverified and are not failures' in english
+    assert '无需跑完该目录所有脚本' in chinese
+    assert '不表示已验收代表配置失败' in chinese
     for token in ('checkpoint', 'dtype', 'device', 'tolerances'):
         assert token in english
