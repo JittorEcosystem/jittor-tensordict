@@ -28,3 +28,5 @@ host 测试验证源码守卫、注册、所有权与 fixture 行为。设备执
 - [常见任务测速](docs/benchmarks.md)
 
 `upstream/` 保存带许可证和哈希锁的官方测试输入；`support/upstream-catalog.json` 是可再生成的功能发现索引，`scope.json` 是验收范围，`results.json` 是已执行主机证据，`case.template.json` 供新增用例。它们用途不同，不是重复报告。`examples/` 只保留最小官方 API 接入例子；完整教程直接链接官方。
+
+[支持表](docs/support.md)以官方用户功能为主，按容器、索引/形状、嵌套数据、网络模块、存储和分布式等分类；本仓适配契约另列。官方功能由固定公开 API 和源码目录自动发现，新入口默认待验收。

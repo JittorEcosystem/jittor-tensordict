@@ -7,6 +7,8 @@
   "snapshot_scope": "Complete upstream test directory plus root test configuration/license; not a full source checkout. Default suite is a selected subset. Tests requiring omitted external assets or services need an explicit upstream environment.",
   "files_sha256": {
     "LICENSE": "c5d8d2e3fc64f88c272ee2050af4d84e5f58f1a5d17a3aa99a47b77466a6fe72",
+    "catalog/tensordict/__init__.py": "a3a81b3974bc6c75b3b619e84996400ed907f4b235a8251abbc23514666e5a17",
+    "catalog/tensordict/nn/__init__.py": "786025ce1de835b2d1340f51a15b86cc3be1514e0c8b5aceecc4ffba31ea7657",
     "pyproject.toml": "2b9d9534618860a807d8b39a9de70b5072496ecc5bd34fa06f0f3894167d6c43",
     "pytest.ini": "17a7d1fc3e9607043ec21a09f3387407148efcc4d17f184db6690117662d452f",
     "setup.cfg": "d08d3faea8e0ae543a456505df105444c3b765b19b92df49dd8304b6ea2f82a6",
@@ -29,5 +31,9 @@
     "test/test_tensorclass.py": "3ca35d8d5c0c98f75aa713b32f86b3faafe51b6d08568037c1997284415f25be",
     "test/test_tensordict.py": "6eae50d53bfa819a18c72a63bb5e6abb3b81c1a871bd22fdc1a2c48775ea52b3",
     "test/test_utils.py": "3abed05d8948c5ea588a903f0ea06b3978e73529393a836f235c6b5525f131d5"
-  }
+  },
+  "catalog_inputs": [
+    "tensordict/__init__.py",
+    "tensordict/nn/__init__.py"
+  ]
 }

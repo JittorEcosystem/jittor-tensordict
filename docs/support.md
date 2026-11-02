@@ -2,9 +2,223 @@
 
 [中文](support.md) · [English](support.en.md)
 
-这是唯一支持范围表，由范围与证据生成。官方能力发现目录不是验收结果，目录数量也不是支持率分母。
+## 官方能力范围
 
-主机契约：128 通过、5 跳过；没有张量/设备执行。缺少外部独立 oracle bootstrap 的项目保持明确跳过。
+固定上游：[TensorDict 0.10.0 @ c34264a58b12](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/README.md)。
+
+按固定源码展开 12 类、142 个能力条目。公开 API、容器操作与可选教程分开列出，存在交叉；条目数不是支持率，也不表示任意组合均可运行。
+
+每行链接到固定版本的官方实现、配置、示例或指南。可选指南和 prototype 模块保留其可选/原型性质。“待验收”表示尚无 Jittor 验收证据，不表示上游没有该能力。
+
+这是从官方入口发现的验收清单，不是所有行为的完整规格。具体 shape、嵌套布局、dtype、存储后端、worker 进程和硬件组合仍需分别验收。配置、源码模块和测试文件的完整发现目录见[上游指南](upstream-guide.md)。
+
+### 容器与结构转换
+
+| 能力 / 官方依据 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
+|---|---|---|---|---|
+| [LazyStackedTensorDict：惰性堆叠容器](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/_lazy.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [TensorDict：具名张量批次容器](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/_td.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [TensorDictBase：容器公共接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/base.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [UnbatchedTensor：非批次张量包装](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/_unbatched.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [from_any：容器与结构转换公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/base.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [from_dict：容器与结构转换公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/base.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [from_namedtuple：容器与结构转换公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/base.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [from_pytree：容器与结构转换公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/_td.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [from_struct_array：容器与结构转换公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/base.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [from_tuple：容器与结构转换公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/base.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [fromkeys：容器与结构转换公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/_td.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [is_batchedtensor：容器与结构转换公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [is_tensor_collection：容器与结构转换公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/_td.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [make_tensordict：容器与结构转换公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/functional.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [make_tensordict：容器与结构转换公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/common.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+
+### 键、索引与字段操作
+
+| 能力 / 官方依据 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
+|---|---|---|---|---|
+| [NestedKey：嵌套键类型](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/_nestedkey.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [get_defaults_to_none：键、索引与字段操作公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/base.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [parse_tensor_dict_string：键、索引与字段操作公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [set_get_defaults_to_none：键、索引与字段操作公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/base.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [unravel_key：键、索引与字段操作公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [unravel_key_list：键、索引与字段操作公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [切片、布尔/高级索引及批次写入](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/_td.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_slicing.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [字段选择、排除、重命名与更新](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/base.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_keys.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [嵌套键访问与键展开/还原](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/_nestedkey.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/base.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+
+### 形状与批次操作
+
+| 能力 / 官方依据 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
+|---|---|---|---|---|
+| [cat：形状与批次操作公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/_td.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [dense_stack_tds：形状与批次操作公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/functional.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [lazy_legacy：形状与批次操作公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [lazy_stack：形状与批次操作公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/_td.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [list_to_stack：形状与批次操作公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [maybe_dense_stack：形状与批次操作公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/_td.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [merge_tensordicts：形状与批次操作公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/functional.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [pad：形状与批次操作公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/functional.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [pad_sequence：形状与批次操作公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/functional.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [set_lazy_legacy：形状与批次操作公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [set_list_to_stack：形状与批次操作公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [stack：形状与批次操作公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/_td.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [permute/transpose/squeeze/unsqueeze/expand](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/base.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [split/chunk/unbind/gather](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/base.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [batch_size 与叶张量形状约束](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/base.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_shapes.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [reshape/view/flatten/unflatten](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/base.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+
+### 嵌套数据与 tensorclass
+
+| 能力 / 官方依据 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
+|---|---|---|---|---|
+| [MetaData：嵌套数据与 tensorclass公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/tensorclass.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [NonTensorData：嵌套数据与 tensorclass公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/tensorclass.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [NonTensorDataBase：嵌套数据与 tensorclass公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/tensorclass.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [NonTensorStack：嵌套数据与 tensorclass公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/tensorclass.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [TensorClass：类型化张量数据类](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/tensorclass.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [capture_non_tensor_stack：嵌套数据与 tensorclass公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [default_is_leaf：嵌套数据与 tensorclass公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/base.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [from_dataclass：嵌套数据与 tensorclass公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/tensorclass.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [is_leaf_nontensor：嵌套数据与 tensorclass公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/base.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [is_non_tensor：嵌套数据与 tensorclass公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [is_tensorclass：嵌套数据与 tensorclass公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [set_capture_non_tensor_stack：嵌套数据与 tensorclass公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [tensorclass：张量数据类装饰器](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/tensorclass.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [嵌套与不等长叶数据、padding 转换](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/_lazy.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/base.py) / [3](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/test/test_tensordict.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [tensorclass 字段、索引与张量操作](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/tensorclass.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/test/test_tensorclass.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+
+### 逐叶张量操作与数值工具
+
+| 能力 / 官方依据 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
+|---|---|---|---|---|
+| [assert_allclose_td：逐叶张量操作与数值工具公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [assert_close：逐叶张量操作与数值工具公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [逐叶 apply/map 与复制](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/base.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [逐叶算术、归约与梯度接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/_reductions.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/_torch_func.py) / [3](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/test/test_tensordict.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+
+### 神经网络模块与参数管理
+
+| 能力 / 官方依据 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
+|---|---|---|---|---|
+| [TensorDictParams：参数与 buffer 容器](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [as_tensordict_module：神经网络模块与参数管理公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [from_module：神经网络模块与参数管理公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/_td.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [from_modules：神经网络模块与参数管理公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/_td.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [EnsembleModule：神经网络模块与参数管理公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/ensemble.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [TensorDictModule：按输入/输出键包装模块](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/common.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [TensorDictModuleBase：神经网络模块与参数管理公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/common.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [TensorDictModuleWrapper：神经网络模块与参数管理公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/common.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [TensorDictParams：参数与 buffer 容器](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/params.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [TensorDictSequential：按键串联模块](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/sequence.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [WrapModule：神经网络模块与参数管理公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/common.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [as_tensordict_module：神经网络模块与参数管理公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [dispatch：神经网络模块与参数管理公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/common.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [get_functional：神经网络模块与参数管理公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/functional_modules.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [is_functional：神经网络模块与参数管理公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/functional_modules.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [make_functional：神经网络模块与参数管理公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/functional_modules.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [repopulate_module：神经网络模块与参数管理公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/functional_modules.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [set_skip_existing：神经网络模块与参数管理公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [skip_existing：神经网络模块与参数管理公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [CUDA 图执行实现](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/cudagraphs.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+
+### 概率模块与分布
+
+| 能力 / 官方依据 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
+|---|---|---|---|---|
+| [AddStateIndependentNormalScale：概率模块与分布公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/distributions/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [CompositeDistribution：复合概率分布](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/distributions/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [InteractionType：概率模块与分布公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/probabilistic.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [NormalParamExtractor：概率模块与分布公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/distributions/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [OneHotCategorical：概率模块与分布公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/distributions/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [ProbabilisticTensorDictModule：概率采样模块](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/probabilistic.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [ProbabilisticTensorDictSequential：概率模块与分布公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/probabilistic.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [TruncatedNormal：概率模块与分布公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/distributions/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [add_custom_mapping：概率模块与分布公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [biased_softplus：概率模块与分布公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [composite_lp_aggregate：概率模块与分布公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [inv_softplus：概率模块与分布公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [mappings：概率模块与分布公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [rand_one_hot：概率模块与分布公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/distributions/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [set_composite_lp_aggregate：概率模块与分布公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [set_interaction_type：概率模块与分布公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/probabilistic.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [复合分布实现](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/distributions/composite.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [连续概率分布模块](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/distributions/continuous.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [离散概率分布模块](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/distributions/discrete.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [截断正态分布实现](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/distributions/truncated_normal.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [概率分布参数变换工具](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/distributions/utils.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+
+### 存储、memmap 与序列化
+
+| 能力 / 官方依据 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
+|---|---|---|---|---|
+| [MemoryMappedTensor：磁盘映射张量](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/memmap.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [PersistentTensorDict：持久化容器](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/persistent.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [from_consolidated：存储、memmap 与序列化公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/_td.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [from_h5：存储、memmap 与序列化公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/base.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [load：存储、memmap 与序列化公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/_td.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [load_memmap：存储、memmap 与序列化公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/_td.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [memmap：存储、memmap 与序列化公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/_td.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [save：存储、memmap 与序列化公开接口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/__init__.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/_td.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [合并存储与重建](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/_td.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/base.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [HDF5 持久化读写](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/persistent.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/test/test_h5.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [结构锁定、原位更新与预分配](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/base.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_preallocation.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [序列化及跨进程重建](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/_reductions.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/test/test_tensordict.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+
+### 设备与分布式传输
+
+| 能力 / 官方依据 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
+|---|---|---|---|---|
+| [设备/dtype 转换与 pinned memory](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/benchmarks/common/h2d_test.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/base.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [分布式 send/recv/gather 与异步传输](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/docs/source/distributed.rst) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/base.py) / [3](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/test/test_distributed.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [共享内存与多进程数据交换](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/base.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/test/test_distributed.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+
+### 函数变换、编译与图执行
+
+| 能力 / 官方依据 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
+|---|---|---|---|---|
+| [CudaGraphModule：CUDA 图模块入口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/__init__.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [FX 图优化原型入口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/prototype/fx.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/test/test_fx.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [PyTree 注册与结构转换](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/benchmarks/common/pytree_benchmarks_test.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/_pytree.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [torch.compile 兼容入口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/benchmarks/compile/compile_td_test.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/test/test_compile.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [vmap/functorch 与函数式模块](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/nn/functional_modules.py) [2](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/test/test_functorch.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+
+### 其它公开 API 与新增模块入口
+
+| 能力 / 官方依据 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
+|---|---|---|---|---|
+| [容器上下文管理机制](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/_contextlib.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [数据集互操作入口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/_datasets.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [张量集合公共协议](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/_tensorcollection.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [TensorDict 兼容导入入口](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tensordict/tensordict.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+
+### 官方教程与可选功能指南
+
+| 能力 / 官方依据 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
+|---|---|---|---|---|
+| [分布式传输（官方指南/示例）](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/docs/source/distributed.rst) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [FX 原型（官方指南/示例）](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/docs/source/fx.rst) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [容器操作概览（官方指南/示例）](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/docs/source/overview.rst) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [神经网络参考 API（官方指南/示例）](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/docs/source/reference/nn.rst) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [tensorclass 参考 API（官方指南/示例）](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/docs/source/reference/tc.rst) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [容器参考 API（官方指南/示例）](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/docs/source/reference/td.rst) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [保存与读取（官方指南/示例）](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/docs/source/saving.rst) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [Fashion 数据加载（官方指南/示例）](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/data_fashion.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [模型导出示例（官方指南/示例）](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/export.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [流式 TensorDict 示例（官方指南/示例）](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/streamed_tensordict.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [tensorclass Fashion 示例（官方指南/示例）](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensorclass_fashion.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [tensorclass ImageNet 示例（官方指南/示例）](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensorclass_imagenet.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [键与嵌套结构（官方指南/示例）](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_keys.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [内存管理（官方指南/示例）](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_memory.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [键驱动神经网络（官方指南/示例）](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_module.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [预分配与原位数据写入（官方指南/示例）](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_preallocation.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [shape 与 batch 语义（官方指南/示例）](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_shapes.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [切片与索引（官方指南/示例）](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_slicing.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+
+## Adapter 与工具契约
+
+以下保留已有本仓检查，不代表上游功能全集。fixture 通过不能提升完整工作流的支持状态。
+
+主机契约：146 通过、5 跳过；没有张量/设备执行。缺少外部独立 oracle bootstrap 的项目保持明确跳过。
 
 | 能力 | 主机证据 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 |---|---|---|---|---|---|

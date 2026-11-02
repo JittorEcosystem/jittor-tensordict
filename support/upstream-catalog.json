@@ -67,5 +67,559 @@
     "tutorials/sphinx_tuto/tensordict_preallocation.py",
     "tutorials/sphinx_tuto/tensordict_shapes.py",
     "tutorials/sphinx_tuto/tensordict_slicing.py"
+  ],
+  "public_exports": [
+    {
+      "namespace": "tensordict",
+      "name": "TensorDict",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/_td.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "TensorDictBase",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/base.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "LazyStackedTensorDict",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/_lazy.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "UnbatchedTensor",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/_unbatched.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "TensorClass",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/tensorclass.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "MemoryMappedTensor",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/memmap.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "PersistentTensorDict",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/persistent.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "NestedKey",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/_nestedkey.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "from_dict",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/base.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "from_any",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/base.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "from_h5",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/base.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "from_namedtuple",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/base.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "from_struct_array",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/base.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "from_tuple",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/base.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "from_dataclass",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/tensorclass.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "fromkeys",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/_td.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "from_module",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/_td.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "from_modules",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/_td.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "from_pytree",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/_td.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "from_consolidated",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/_td.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "make_tensordict",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/functional.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "stack",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/_td.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "cat",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/_td.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "lazy_stack",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/_td.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "maybe_dense_stack",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/_td.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "dense_stack_tds",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/functional.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "memmap",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/_td.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "load_memmap",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/_td.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "save",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/_td.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "load",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/_td.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "merge_tensordicts",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/functional.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "pad",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/functional.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "pad_sequence",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/functional.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "is_tensor_collection",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/_td.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "is_batchedtensor",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/utils.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "is_non_tensor",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/utils.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "is_tensorclass",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/utils.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "assert_close",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/utils.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "assert_allclose_td",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/utils.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "unravel_key",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/utils.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "unravel_key_list",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/utils.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "parse_tensor_dict_string",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/utils.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "default_is_leaf",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/base.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "is_leaf_nontensor",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/base.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "get_defaults_to_none",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/base.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "set_get_defaults_to_none",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/base.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "capture_non_tensor_stack",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/utils.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "set_capture_non_tensor_stack",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/utils.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "lazy_legacy",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/utils.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "set_lazy_legacy",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/utils.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "list_to_stack",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/utils.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "set_list_to_stack",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/utils.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "tensorclass",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/tensorclass.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "MetaData",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/tensorclass.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "NonTensorData",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/tensorclass.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "NonTensorDataBase",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/tensorclass.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "NonTensorStack",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/tensorclass.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "as_tensordict_module",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/nn/__init__.py"
+    },
+    {
+      "namespace": "tensordict",
+      "name": "TensorDictParams",
+      "source": "tensordict/__init__.py",
+      "implementation": "tensordict/nn/__init__.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "TensorDictModule",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/common.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "TensorDictModuleBase",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/common.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "TensorDictModuleWrapper",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/common.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "WrapModule",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/common.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "TensorDictSequential",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/sequence.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "EnsembleModule",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/ensemble.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "CudaGraphModule",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/__init__.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "ProbabilisticTensorDictModule",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/probabilistic.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "ProbabilisticTensorDictSequential",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/probabilistic.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "InteractionType",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/probabilistic.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "set_interaction_type",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/probabilistic.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "make_functional",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/functional_modules.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "get_functional",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/functional_modules.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "is_functional",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/functional_modules.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "repopulate_module",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/functional_modules.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "AddStateIndependentNormalScale",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/distributions/__init__.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "CompositeDistribution",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/distributions/__init__.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "NormalParamExtractor",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/distributions/__init__.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "OneHotCategorical",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/distributions/__init__.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "rand_one_hot",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/distributions/__init__.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "TruncatedNormal",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/distributions/__init__.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "TensorDictParams",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/params.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "dispatch",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/common.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "make_tensordict",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/common.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "as_tensordict_module",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/__init__.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "add_custom_mapping",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/utils.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "biased_softplus",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/utils.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "inv_softplus",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/utils.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "mappings",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/utils.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "skip_existing",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/utils.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "set_skip_existing",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/utils.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "composite_lp_aggregate",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/__init__.py"
+    },
+    {
+      "namespace": "tensordict.nn",
+      "name": "set_composite_lp_aggregate",
+      "source": "tensordict/nn/__init__.py",
+      "implementation": "tensordict/nn/__init__.py"
+    }
   ]
 }

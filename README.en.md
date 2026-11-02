@@ -28,3 +28,5 @@ Host tests validate source guards, registration, ownership and fixture behavior.
 - [Common-task benchmarks](docs/benchmarks.en.md)
 
 `upstream/` stores licensed, hash-locked official test inputs. `support/upstream-catalog.json` is regenerated discovery data, `scope.json` defines acceptance scope, `results.json` records executed host evidence, and `case.template.json` starts new cases. These have distinct roles. `examples/` contains minimal API integration examples; full tutorials link upstream.
+
+The [support matrix](docs/support.en.md) leads with official user capabilities grouped by containers, indexing/shapes, nested data, neural modules, storage and distributed operations; local adapter contracts follow separately. Pinned public APIs and source inventories drive discovery; new entries start unverified.
