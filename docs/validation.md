@@ -170,4 +170,4 @@
 
 [测试范围与复现命令](testing.md) · `python tools/run_host_tests.py`
 
-本仓主机契约测试：252 通过、5 跳过。
+本仓主机契约测试：253 通过、5 跳过。
