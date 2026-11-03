@@ -28,7 +28,9 @@ def make_tasks(scope, lock, names, group_examples):
     tasks = [dict(id='unit-tests', title={'zh':'单测', 'en':'Unit tests'}, url=None,
                   cases=[row for row in rows if row['group'] == 'tests'] +
                   [row for row in scope.get('cases', []) if row.get('test_nodes')])]
-    for group in groups:
+    groups_by_key = {group['target']: group for group in groups}
+    for key in names:
+        group = groups_by_key[key]
         title = names[group['target']]
         if (not isinstance(title, dict) or set(title) != {'zh', 'en'}
                 or any(not isinstance(v, str) or not v.strip() or len(v) > 80
@@ -120,7 +122,7 @@ def cell(task, device, results, english):
 def render_support(tasks, results, english):
     suffix = '.en' if english else ''
     lines = ['# '+('Feature and hardware support' if english else '功能与芯片支持'), '',
-             '[中文](support.md) · [English](support.en.md)', '',
+             '[中文](support.md) · [English](support.en.md)', '', ('Unit tests first; then common workflows, extensions, scaling and specialized tasks.' if english else '单测优先；其余按常用核心任务、扩展、规模化及专项场景排序。'), '',
              ('Partially verified covers the listed configurations; unverified means insufficient evidence. Click a device status for details.' if english else '部分验证覆盖所列配置；未验证表示证据不足。点击芯片状态查看详情。'), '',
              ('[Validation records](validation.en.md) · [Acceptance criteria and reproduction](testing.en.md#acceptance-criteria)' if english else '[验证记录](validation.md) · [验收标准与复现方法](testing.md#acceptance-criteria)'), '',
              '| '+('Task' if english else '项目')+' | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |', '|---|---|---|---|---|']
@@ -176,7 +178,7 @@ def execution_sections(results, lock, english):
 def render(tasks, results, lock, english):
     validate_records(tasks, results)
     missing = 'Not recorded' if english else '未记录'
-    lines = ['# '+('Validation records' if english else '验证记录'), '', '[中文](validation.md) · [English](validation.en.md)', '',
+    lines = ['# '+('Validation records' if english else '验证记录'), '', '[中文](validation.md) · [English](validation.en.md)', '', ('Unit tests first; then common workflows, extensions, scaling and specialized tasks.' if english else '单测优先；其余按常用核心任务、扩展、规模化及专项场景排序。'), '',
              ('Selected configurations, execution results and remaining coverage, organized by task.' if english else '按任务查看选定配置、执行结果及未覆盖范围。'), '',
              ('Rules: [testing](testing.en.md#acceptance-criteria). Maintenance: [record contract](../support/README.en.md#validation-template).' if english else '验收规则见[测试说明](testing.md#acceptance-criteria)，更新方式见[维护约定](../support/README.md#validation-template)。'), '']
     for task in tasks:

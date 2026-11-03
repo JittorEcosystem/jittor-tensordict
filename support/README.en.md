@@ -4,7 +4,7 @@
 |---|---|
 | `scope.json` | Tests, examples and per-device status |
 | `results.json` | Host results and `runtime_runs` execution evidence |
-| `tasks.json` | Chinese and English task names |
+| `tasks.json` | Chinese and English task names and their editorial order |
 | `upstream-catalog.json` | Official files and execution entry points |
 | `upstream-suites.json` | Selected official test files |
 | `case.template.json` | Fields for a new scenario |
@@ -30,3 +30,5 @@ After reviewing an upstream update, run `python tools/upstream_inventory.py --wr
 Run `python tools/check_support.py`, then `python tools/support_matrix.py --update` to generate both languages of the support and validation pages. Do not hand-edit generated pages or create dated reports. Maintain names in `tasks.json` and preserve stable task anchors. CI checks generated pages, links and evidence consistency.
 
 The support page contains an explanation, links and the matrix. Statuses link to fixed validation headings with Device / Selected scope / Result / Evidence / Not covered columns. Accepted subsets appear as partially verified; negative configurations remain in their corresponding details. Statuses come from reviewed execution evidence.
+
+The key insertion order in `tasks.json` is the sole manual task priority: unit tests first, then core workflows, extensions, scaling and specialized tasks. Both languages and both pages follow it. Place new tasks explicitly; do not sort by name or validation status.

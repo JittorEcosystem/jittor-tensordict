@@ -1,15 +1,23 @@
 {
+  "tutorials/sphinx_tuto/tensordict_keys.py": {
+    "zh": "张量字段与嵌套键",
+    "en": "Tensor fields and nested keys"
+  },
+  "tutorials/sphinx_tuto/tensordict_shapes.py": {
+    "zh": "张量形状与批次操作",
+    "en": "Tensor shapes and batch operations"
+  },
+  "tutorials/sphinx_tuto/tensordict_slicing.py": {
+    "zh": "张量切片与索引",
+    "en": "Tensor slicing and indexing"
+  },
+  "tutorials/sphinx_tuto/tensordict_module.py": {
+    "zh": "具名输入输出网络模块",
+    "en": "Named-input network modules"
+  },
   "tutorials/sphinx_tuto/data_fashion.py": {
     "zh": "服饰图像数据处理",
     "en": "Fashion image data preparation"
-  },
-  "tutorials/sphinx_tuto/export.py": {
-    "zh": "模型导出",
-    "en": "Model export"
-  },
-  "tutorials/sphinx_tuto/streamed_tensordict.py": {
-    "zh": "流式张量数据",
-    "en": "Streaming tensor data"
   },
   "tutorials/sphinx_tuto/tensorclass_fashion.py": {
     "zh": "服饰图像分类训练",
@@ -19,28 +27,20 @@
     "zh": "ImageNet 图像分类训练",
     "en": "ImageNet image classification"
   },
-  "tutorials/sphinx_tuto/tensordict_keys.py": {
-    "zh": "张量字段与嵌套键",
-    "en": "Tensor fields and nested keys"
-  },
   "tutorials/sphinx_tuto/tensordict_memory.py": {
     "zh": "张量存储与内存映射",
     "en": "Tensor storage and memory mapping"
   },
-  "tutorials/sphinx_tuto/tensordict_module.py": {
-    "zh": "具名输入输出网络模块",
-    "en": "Named-input network modules"
+  "tutorials/sphinx_tuto/export.py": {
+    "zh": "模型导出",
+    "en": "Model export"
+  },
+  "tutorials/sphinx_tuto/streamed_tensordict.py": {
+    "zh": "流式张量数据",
+    "en": "Streaming tensor data"
   },
   "tutorials/sphinx_tuto/tensordict_preallocation.py": {
     "zh": "张量内存预分配",
     "en": "Tensor memory preallocation"
-  },
-  "tutorials/sphinx_tuto/tensordict_shapes.py": {
-    "zh": "张量形状与批次操作",
-    "en": "Tensor shapes and batch operations"
-  },
-  "tutorials/sphinx_tuto/tensordict_slicing.py": {
-    "zh": "张量切片与索引",
-    "en": "Tensor slicing and indexing"
   }
 }
