@@ -32,3 +32,7 @@ Run `python tools/check_support.py`, then `python tools/support_matrix.py --upda
 The support page contains an explanation, links and the matrix. Statuses link to fixed validation headings with Device / Selected scope / Result / Evidence / Not covered columns. Accepted subsets appear as partially verified; negative configurations remain in their corresponding details. Statuses come from reviewed execution evidence.
 
 The key insertion order in `tasks.json` is the sole manual task priority: unit tests first, then core workflows, extensions, scaling and specialized tasks. Both languages and both pages follow it. Place new tasks explicitly; do not sort by name or validation status.
+
+## Task granularity and priority
+
+Tasks cover every executable Sphinx tutorial. TensorDict and tensorclass pipelines are verified separately and named by container and workflow, rather than example dataset. Fields, shapes, indexing and storage precede application pipelines and loading optimizations.

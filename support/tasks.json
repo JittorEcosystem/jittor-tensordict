@@ -11,36 +11,36 @@
     "zh": "张量切片与索引",
     "en": "Tensor slicing and indexing"
   },
+  "tutorials/sphinx_tuto/tensordict_memory.py": {
+    "zh": "张量设备、共享内存与内存映射",
+    "en": "Tensor devices, shared memory and memory mapping"
+  },
   "tutorials/sphinx_tuto/tensordict_module.py": {
     "zh": "具名输入输出网络模块",
     "en": "Named-input network modules"
   },
   "tutorials/sphinx_tuto/data_fashion.py": {
-    "zh": "服饰图像数据处理",
-    "en": "Fashion image data preparation"
+    "zh": "TensorDict 数据集与训练管线",
+    "en": "TensorDict datasets and training pipelines"
   },
   "tutorials/sphinx_tuto/tensorclass_fashion.py": {
-    "zh": "服饰图像分类训练",
-    "en": "Fashion image classification"
-  },
-  "tutorials/sphinx_tuto/tensorclass_imagenet.py": {
-    "zh": "ImageNet 图像分类训练",
-    "en": "ImageNet image classification"
-  },
-  "tutorials/sphinx_tuto/tensordict_memory.py": {
-    "zh": "张量存储与内存映射",
-    "en": "Tensor storage and memory mapping"
-  },
-  "tutorials/sphinx_tuto/export.py": {
-    "zh": "模型导出",
-    "en": "Model export"
+    "zh": "Tensorclass 数据集与训练管线",
+    "en": "Tensorclass datasets and training pipelines"
   },
   "tutorials/sphinx_tuto/streamed_tensordict.py": {
     "zh": "流式张量数据",
     "en": "Streaming tensor data"
   },
+  "tutorials/sphinx_tuto/export.py": {
+    "zh": "模型导出",
+    "en": "Model export"
+  },
   "tutorials/sphinx_tuto/tensordict_preallocation.py": {
     "zh": "张量内存预分配",
     "en": "Tensor memory preallocation"
+  },
+  "tutorials/sphinx_tuto/tensorclass_imagenet.py": {
+    "zh": "Tensorclass 批量加载与预处理加速",
+    "en": "Tensorclass batched loading and preprocessing"
   }
 }

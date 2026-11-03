@@ -27,3 +27,18 @@ def test_task_priority_controls_both_languages_and_pages(monkeypatch, tmp_path):
             assert '(validation' + suffix + '.md#' + vr.anchor(key) + ')' in row
         positions = [validation.index('<a id="' + vr.anchor(key) + '"></a>') for key in ids]
         assert positions == sorted(positions)
+
+
+def test_complete_tutorial_inventory_and_scenario_priority():
+    from upstream_inventory import catalog
+    names = json.loads((ROOT / 'support/tasks.json').read_text())
+    source_tree = json.loads((ROOT / 'upstream/snapshot/source-tree.json').read_text())
+    expected = {path for path in source_tree if path.startswith('tutorials/sphinx_tuto/') and path.endswith('.py')}
+    assert set(names) == expected == set(catalog()['runnable_examples'])
+    scope = json.loads((ROOT / 'support/scope.json').read_text())
+    groups = sm.example_groups([row for row in scope['upstream_features'] if row['group'] == 'examples'])
+    assert {group['target'] for group in groups} == expected
+    order = list(names)
+    prefix = 'tutorials/sphinx_tuto/'
+    assert order.index(prefix+'tensordict_memory.py') < order.index(prefix+'data_fashion.py')
+    assert order.index(prefix+'tensorclass_fashion.py') < order.index(prefix+'tensorclass_imagenet.py')
