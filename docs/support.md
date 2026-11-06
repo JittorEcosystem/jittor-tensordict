@@ -10,7 +10,7 @@
 
 | 项目 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 |---|---|---|---|---|
-| [单测](testing.md) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) |
+| [单测](testing.md) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [部分验证](validation.md#unit-tests) |
 | [张量字段与嵌套键](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_keys.py) | [未验证](validation.md#tutorials-sphinx-tuto-tensordict-keys-py) | [未验证](validation.md#tutorials-sphinx-tuto-tensordict-keys-py) | [未验证](validation.md#tutorials-sphinx-tuto-tensordict-keys-py) | [未验证](validation.md#tutorials-sphinx-tuto-tensordict-keys-py) |
 | [张量形状与批次操作](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_shapes.py) | [未验证](validation.md#tutorials-sphinx-tuto-tensordict-shapes-py) | [未验证](validation.md#tutorials-sphinx-tuto-tensordict-shapes-py) | [未验证](validation.md#tutorials-sphinx-tuto-tensordict-shapes-py) | [未验证](validation.md#tutorials-sphinx-tuto-tensordict-shapes-py) |
 | [张量切片与索引](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/tutorials/sphinx_tuto/tensordict_slicing.py) | [未验证](validation.md#tutorials-sphinx-tuto-tensordict-slicing-py) | [未验证](validation.md#tutorials-sphinx-tuto-tensordict-slicing-py) | [未验证](validation.md#tutorials-sphinx-tuto-tensordict-slicing-py) | [未验证](validation.md#tutorials-sphinx-tuto-tensordict-slicing-py) |
