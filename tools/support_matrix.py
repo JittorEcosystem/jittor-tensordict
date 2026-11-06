@@ -1,10 +1,11 @@
 """Validate evidence-backed device claims and generate the sole bilingual matrix."""
 import argparse
 import copy
+import hashlib
 import json
 import math
 from pathlib import Path
-from upstream_inventory import ROOT
+from upstream_inventory import ROOT, SNAPSHOT
 BACKENDS = ('cpu', 'cuda', 'rocm', 'ascend')
 
 def valid_tolerance(value):
@@ -27,6 +28,32 @@ def validate_claim(case, device, results, compatibility):
     runs = results.get('runtime_runs', {})
     run = runs.get(run_id, {})
     nodes = case.get('test_nodes', [])
+    if run.get('kind') == 'tutorial':
+        script = case['sources'][0]
+        if run.get('script') != script:
+            raise ValueError('Tutorial evidence names another script')
+        if run.get('script_sha256') != hashlib.sha256((SNAPSHOT / script).read_bytes()).hexdigest():
+            raise ValueError('Tutorial bytes changed after execution')
+        if run.get('backend') != 'jittor' or run.get('device') != device:
+            raise ValueError('Tutorial evidence is not a candidate execution on this device')
+        probe_kind = {'cpu':'cpu', 'cuda':'cuda', 'rocm':'cuda', 'ascend':'npu'}[device]
+        if run.get('probe_device', '').split(':')[0] != probe_kind or not run.get('hardware'):
+            raise ValueError('Tutorial evidence lacks the physical device probe')
+        if run.get('platform_family') != device:
+            raise ValueError('Tutorial hardware platform differs from the claim')
+        if run.get('fallback_before') is None or run.get('fallback_after') != run.get('fallback_before'):
+            raise ValueError('Tutorial fallback evidence missing or nonzero')
+        if run.get('upstream_commit') != compatibility['upstream_commit'] or run.get('library_version') not in compatibility['upstream_versions']:
+            raise ValueError('Tutorial upstream identity mismatch')
+        if run.get('framework_source_commit') != compatibility['framework_source_commit'] or run.get('runtime_source_sha256') != results['runtime_source_sha256']:
+            raise ValueError('Tutorial framework or integration source identity mismatch')
+        if run.get('compat_version') != compatibility['compat_version'] or run.get('jittor_version') != compatibility['framework_version'] or run.get('compat_source_commit') != compatibility['framework_source_commit'] or run.get('integration_version') != compatibility['version']:
+            raise ValueError('Tutorial installed package versions missing')
+        if run.get('exit_code') != 0 or run.get('error'):
+            raise ValueError('Tutorial did not complete successfully')
+        if int(run.get('device_allocation_bytes') or 0) <= 0:
+            raise ValueError('Tutorial made no accelerator allocation')
+        return
     if run.get('kind') != 'official-tests' or run.get('backend') != 'jittor' or run.get('device') != device:
         raise ValueError('Host evidence cannot promote a device without matching runtime evidence')
     probe_kind = {'cpu':'cpu', 'cuda':'cuda', 'rocm':'cuda', 'ascend':'npu'}[device]

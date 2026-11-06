@@ -36,3 +36,14 @@ supported/partial 需通过 `tools/check_support.py`：记录实际 Jittor 运�
 ## 任务粒度与优先级
 
 任务覆盖全部可执行 Sphinx 教程。TensorDict 与 tensorclass 的数据管线分别验收，名称描述容器和工作流，不按示例数据集命名；字段、形状、索引及存储优先，应用管线与加载优化随后。
+
+### 教程执行证据
+
+可通过 `tools/run_tutorial.py` 在目标设备上执行官方教程并登记证据：
+
+```bash
+python tools/run_tutorial.py --script tutorials/sphinx_tuto/tensordict_keys.py --device ascend \
+  --evidence "$STATE/keys.json" --output-dir "$STATE/tmp" --record
+```
+
+记录绑定脚本字节哈希、上游与框架源码身份、设备探针与硬件、零 fallback 区间，并要求教程实际产生设备分配；未触达加速器的执行不计入支持。`runtime_runs` 中的 `kind=tutorial` 记录由 `check_support.py` 校验。

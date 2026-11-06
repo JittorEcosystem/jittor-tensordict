@@ -82,6 +82,13 @@ def has_pass(case, device, results):
         return False
     run = results.get('runtime_runs', {}).get(case.get('runtime_evidence', {}).get(device), {})
     nodes = case.get('test_nodes', [])
+    if run.get('kind') == 'tutorial':
+        return (run.get('backend') == 'jittor' and run.get('device') == device
+                and run.get('exit_code') == 0 and not run.get('error')
+                and run.get('fallback_before') is not None
+                and run.get('fallback_after') == run.get('fallback_before')
+                and int(run.get('device_allocation_bytes') or 0) > 0
+                and run.get('script') == case['sources'][0])
     if (run.get('backend') != 'jittor' or run.get('kind') != 'official-tests'
             or run.get('device') != device or run.get('exit_code') != 0
             or run.get('collection_errors') or not nodes

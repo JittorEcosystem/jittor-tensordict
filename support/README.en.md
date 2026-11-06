@@ -36,3 +36,14 @@ The key insertion order in `tasks.json` is the sole manual task priority: unit t
 ## Task granularity and priority
 
 Tasks cover every executable Sphinx tutorial. TensorDict and tensorclass pipelines are verified separately and named by container and workflow, rather than example dataset. Fields, shapes, indexing and storage precede application pipelines and loading optimizations.
+
+### Tutorial execution evidence
+
+`tools/run_tutorial.py` runs an official tutorial on the requested device and registers the evidence:
+
+```bash
+python tools/run_tutorial.py --script tutorials/sphinx_tuto/tensordict_keys.py --device ascend \
+  --evidence "$STATE/keys.json" --output-dir "$STATE/tmp" --record
+```
+
+The record binds the script bytes, upstream and framework source identity, the device probe and hardware, and a zero-fallback interval, and requires the tutorial to make an actual accelerator allocation; a run that never touches the device is not counted. Records with `kind=tutorial` are checked by `check_support.py`.

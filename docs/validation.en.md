@@ -30,7 +30,7 @@ Rules: [testing](testing.en.md#acceptance-criteria). Maintenance: [record contra
 | CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| Ascend | tutorials/sphinx_tuto/tensordict_keys.py; Ascend 910B3 | Partially verified | [Jittor — tutorial:tutorials/sphinx tuto/tensordict keys.py:ascend](#execution-tutorial-tutorials-sphinx-tuto-tensordict-keys-py-ascend) | Other configurations and devices |
 
 <a id="tutorials-sphinx-tuto-tensordict-shapes-py"></a>
 
@@ -56,7 +56,7 @@ Rules: [testing](testing.en.md#acceptance-criteria). Maintenance: [record contra
 | CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| Ascend | tutorials/sphinx_tuto/tensordict_slicing.py; Ascend 910B3 | Partially verified | [Jittor — tutorial:tutorials/sphinx tuto/tensordict slicing.py:ascend](#execution-tutorial-tutorials-sphinx-tuto-tensordict-slicing-py-ascend) | Other configurations and devices |
 
 <a id="tutorials-sphinx-tuto-tensordict-memory-py"></a>
 
@@ -147,7 +147,7 @@ Rules: [testing](testing.en.md#acceptance-criteria). Maintenance: [record contra
 | CPU | No configuration recorded | Unverified | — | Unverified |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| Ascend | tutorials/sphinx_tuto/tensordict_preallocation.py; Ascend 910B3 | Partially verified | [Jittor — tutorial:tutorials/sphinx tuto/tensordict preallocation.py:ascend](#execution-tutorial-tutorials-sphinx-tuto-tensordict-preallocation-py-ascend) | Other configurations and devices |
 
 <a id="tutorials-sphinx-tuto-tensorclass-imagenet-py"></a>
 
@@ -213,3 +213,51 @@ Upstream: `c34264a58b12471dc3e2913ea586b32431872d4c`
 | Original test file | Selected nodes |
 |---|---|
 | [snapshot/test/test_utils.py](https://github.com/pytorch/tensordict/blob/c34264a58b12471dc3e2913ea586b32431872d4c/snapshot/test/test_utils.py) | 10 |
+
+<a id="execution-tutorial-tutorials-sphinx-tuto-tensordict-keys-py-ascend"></a>
+
+### Jittor — tutorial:tutorials/sphinx tuto/tensordict keys.py:ascend
+
+| Passed | Failed | Skipped or xfailed | Exit code |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+
+Device: Ascend 910B3; ascend
+
+Versions: library_version: 0.10.0; jittor_version: 2.0.2; compat_version: 2.0.2; torch_version: 2.0.2
+
+Upstream: `c34264a58b12471dc3e2913ea586b32431872d4c`
+
+Jittor/compat: `0a23c2410cf3571e15200466b4caf4019f90d8cf`
+
+<a id="execution-tutorial-tutorials-sphinx-tuto-tensordict-slicing-py-ascend"></a>
+
+### Jittor — tutorial:tutorials/sphinx tuto/tensordict slicing.py:ascend
+
+| Passed | Failed | Skipped or xfailed | Exit code |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+
+Device: Ascend 910B3; ascend
+
+Versions: library_version: 0.10.0; jittor_version: 2.0.2; compat_version: 2.0.2; torch_version: 2.0.2
+
+Upstream: `c34264a58b12471dc3e2913ea586b32431872d4c`
+
+Jittor/compat: `0a23c2410cf3571e15200466b4caf4019f90d8cf`
+
+<a id="execution-tutorial-tutorials-sphinx-tuto-tensordict-preallocation-py-ascend"></a>
+
+### Jittor — tutorial:tutorials/sphinx tuto/tensordict preallocation.py:ascend
+
+| Passed | Failed | Skipped or xfailed | Exit code |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+
+Device: Ascend 910B3; ascend
+
+Versions: library_version: 0.10.0; jittor_version: 2.0.2; compat_version: 2.0.2; torch_version: 2.0.2
+
+Upstream: `c34264a58b12471dc3e2913ea586b32431872d4c`
+
+Jittor/compat: `0a23c2410cf3571e15200466b4caf4019f90d8cf`

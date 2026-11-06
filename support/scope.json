@@ -437,10 +437,12 @@
         "cpu": "unverified",
         "cuda": "unverified",
         "rocm": "unverified",
-        "ascend": "unverified"
+        "ascend": "supported"
       },
       "test_nodes": [],
-      "runtime_evidence": {},
+      "runtime_evidence": {
+        "ascend": "tutorial:tutorials/sphinx_tuto/tensordict_keys.py:ascend"
+      },
       "id": "official:examples:tutorials/sphinx_tuto/tensordict_keys.py",
       "group": "examples",
       "category": "official_examples",
@@ -491,10 +493,12 @@
         "cpu": "unverified",
         "cuda": "unverified",
         "rocm": "unverified",
-        "ascend": "unverified"
+        "ascend": "supported"
       },
       "test_nodes": [],
-      "runtime_evidence": {},
+      "runtime_evidence": {
+        "ascend": "tutorial:tutorials/sphinx_tuto/tensordict_preallocation.py:ascend"
+      },
       "id": "official:examples:tutorials/sphinx_tuto/tensordict_preallocation.py",
       "group": "examples",
       "category": "official_examples",
@@ -527,10 +531,12 @@
         "cpu": "unverified",
         "cuda": "unverified",
         "rocm": "unverified",
-        "ascend": "unverified"
+        "ascend": "supported"
       },
       "test_nodes": [],
-      "runtime_evidence": {},
+      "runtime_evidence": {
+        "ascend": "tutorial:tutorials/sphinx_tuto/tensordict_slicing.py:ascend"
+      },
       "id": "official:examples:tutorials/sphinx_tuto/tensordict_slicing.py",
       "group": "examples",
       "category": "official_examples",
