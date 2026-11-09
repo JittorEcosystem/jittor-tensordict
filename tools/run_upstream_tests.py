@@ -61,7 +61,7 @@ def execute(backend, device, evidence, nodes):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--backend', choices=['jittor', 'torch'], required=True)
-    p.add_argument('--device', choices=['cpu', 'cuda'], default='cpu')
+    p.add_argument('--device', choices=['cpu', 'cuda', 'ascend'], default='cpu')
     group = p.add_mutually_exclusive_group(required=True)
     group.add_argument('--suite', choices=list(json.loads((ROOT / 'support/upstream-suites.json').read_text())['suites']))
     group.add_argument('--node', action='append', help='Official relative file or pytest node id; repeatable')

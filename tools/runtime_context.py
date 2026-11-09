@@ -5,7 +5,25 @@ import sys
 import platform
 import importlib.util
 import json
+import subprocess
 from pathlib import Path
+
+NATIVE_DEVICES = {'ascend': 'npu'}
+
+def torch_device(device):
+    """The torch-visible device name for a support-page device."""
+    return NATIVE_DEVICES.get(device, device)
+
+def npu_name(index=0):
+    try:
+        out = subprocess.check_output(['npu-smi', 'info', '-t', 'board', '-i', str(index), '-c', '0'], text=True, timeout=60)
+    except (OSError, subprocess.SubprocessError) as error:
+        raise RuntimeError('Ascend NPU inventory unavailable') from error
+    for line in out.splitlines():
+        key, _, value = line.partition(':')
+        if key.strip() == 'Chip Name' and value.strip():
+            return 'Ascend ' + value.strip()
+    raise RuntimeError('Ascend NPU inventory lacks a chip name')
 
 def verify_backend(torch, backend, jt=None):
     native = jt is not None and issubclass(torch.Tensor, jt.Var)
@@ -23,6 +41,8 @@ def synchronize(torch, jt, device):
         jt.sync_all()
     elif device == 'cuda':
         torch.cuda.synchronize()
+    elif device == 'ascend':
+        torch.npu.synchronize()
 
 @contextmanager
 def runtime(backend, device, library, version):
@@ -36,18 +56,21 @@ def runtime(backend, device, library, version):
         raise RuntimeError('Expected %s==%s, got %s' % (library, version, actual))
     if device == 'cuda' and getattr(torch.version, 'hip', None):
         raise RuntimeError('CUDA runner does not accept ROCm; separate hardware validation required')
-    scope = jt.runtime.scope(use_cuda=int(device == 'cuda'), backend_fallback='error') if jt else nullcontext()
+    physical = torch_device(device)
+    if device == 'ascend' and backend == 'torch':
+        import torch_npu  # noqa: F401  registers the npu device backend
+    scope = jt.runtime.scope(use_cuda=int(device in ('cuda', 'ascend')), backend_fallback='error') if jt else nullcontext()
     with scope:
         before = int(jt.core.backend_fallback_count()) if jt else None
-        probe = torch.ones(2, device=device).sum()
+        probe = torch.ones(2, device=physical).sum()
         if jt and not isinstance(probe, jt.Var):
             raise RuntimeError('Probe is not a Jittor tensor')
-        verify_device(probe, device)
+        verify_device(probe, physical)
         synchronize(torch, jt, device)
         record = dict(backend=backend, device=device, library=library, library_version=actual,
                       torch_version=torch.__version__, torch_file=torch.__file__,
                       jittor_version=getattr(jt, '__version__', None), probe_device=str(probe.device),
-                      platform_family=device, hardware=(torch.cuda.get_device_name() if device == 'cuda' else platform.machine() + ' / ' + (platform.processor() or 'CPU')),
+                      platform_family=device, hardware=(torch.cuda.get_device_name() if device == 'cuda' else npu_name() if device == 'ascend' else platform.machine() + ' / ' + (platform.processor() or 'CPU')),
                       placement_scope='Probe and parent-process fallback only; test workers and explicit alternate-device parameters require separate review.')
         if jt:
             record['fallback_before'] = before

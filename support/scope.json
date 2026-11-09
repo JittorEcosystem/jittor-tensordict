@@ -315,10 +315,23 @@
         "cpu": "unverified",
         "cuda": "unverified",
         "rocm": "unverified",
-        "ascend": "unverified"
+        "ascend": "partial"
       },
-      "test_nodes": [],
-      "runtime_evidence": {},
+      "test_nodes": [
+        "snapshot/test/test_utils.py::test_make_cache_key",
+        "snapshot/test/test_utils.py::test_unravel_key",
+        "snapshot/test/test_utils.py::test_unravel_key_list[list]",
+        "snapshot/test/test_utils.py::test_unravel_key_list[tuple]",
+        "snapshot/test/test_utils.py::test_unravel_key_to_tuple",
+        "snapshot/test/test_utils.py::test_isin_2dim[0]",
+        "snapshot/test/test_utils.py::test_isin_2dim[1]",
+        "snapshot/test/test_utils.py::test_remove_duplicates_1dim[device0-0-tensor1]",
+        "snapshot/test/test_utils.py::test_remove_duplicates_1dim[device0-0-tensor3]",
+        "snapshot/test/test_utils.py::test_remove_duplicates_2dims[device0-0]"
+      ],
+      "runtime_evidence": {
+        "ascend": "test-utils-ascend-jittor"
+      },
       "id": "official:tests:test/test_utils.py",
       "group": "tests",
       "category": "official_tests",
@@ -326,7 +339,8 @@
       "description_en": "test/test_utils.py",
       "sources": [
         "test/test_utils.py"
-      ]
+      ],
+      "limitations": "Ascend selection covers 10 official utility nodes; the remaining official tests are not scored."
     },
     {
       "backends": {
@@ -423,10 +437,12 @@
         "cpu": "unverified",
         "cuda": "unverified",
         "rocm": "unverified",
-        "ascend": "unverified"
+        "ascend": "supported"
       },
       "test_nodes": [],
-      "runtime_evidence": {},
+      "runtime_evidence": {
+        "ascend": "tutorial:tutorials/sphinx_tuto/tensordict_keys.py:ascend"
+      },
       "id": "official:examples:tutorials/sphinx_tuto/tensordict_keys.py",
       "group": "examples",
       "category": "official_examples",
@@ -477,10 +493,12 @@
         "cpu": "unverified",
         "cuda": "unverified",
         "rocm": "unverified",
-        "ascend": "unverified"
+        "ascend": "supported"
       },
       "test_nodes": [],
-      "runtime_evidence": {},
+      "runtime_evidence": {
+        "ascend": "tutorial:tutorials/sphinx_tuto/tensordict_preallocation.py:ascend"
+      },
       "id": "official:examples:tutorials/sphinx_tuto/tensordict_preallocation.py",
       "group": "examples",
       "category": "official_examples",
@@ -513,10 +531,12 @@
         "cpu": "unverified",
         "cuda": "unverified",
         "rocm": "unverified",
-        "ascend": "unverified"
+        "ascend": "supported"
       },
       "test_nodes": [],
-      "runtime_evidence": {},
+      "runtime_evidence": {
+        "ascend": "tutorial:tutorials/sphinx_tuto/tensordict_slicing.py:ascend"
+      },
       "id": "official:examples:tutorials/sphinx_tuto/tensordict_slicing.py",
       "group": "examples",
       "category": "official_examples",

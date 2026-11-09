@@ -32,17 +32,633 @@
     "tools/check_support.py": "8da2d782442140262242a0d8ee5e698cf231a6d8f16c87b59ab194f8bd94d253",
     "tools/feature_inventory.py": "5ee21a8abebde19cec6a503a3859047db759a2c39845af5000af74ea42398dd8",
     "tools/run_host_tests.py": "aed9822092f5b62fc973328e7caed90b615399d39d7de033a8ef48a4c4b34175",
-    "tools/run_upstream_tests.py": "e047c1cfe439bbb2e6102dd790fbc55ea06c083ddafcc4483d2943f9dcd7c8c2",
-    "tools/runtime_context.py": "8768f409492d0836e6ec678f96008967930ad63f2f590dcd3719094b2eb63622",
-    "tools/support_matrix.py": "cd2ae8f9903a287cc0d902f9a49a3a4d59b057e5b8b31b21cb174773596b1273",
+    "tools/run_upstream_tests.py": "64d8afd268d9fe711836b4b35cb3222d52854d7729653cc384beaa6bdbd942ab",
+    "tools/runtime_context.py": "0821b0963a898decf39cd929a6225556148808406dd28218e3badbba1d679e08",
+    "tools/support_matrix.py": "987d7b5df0d4f2ef11989d423f42964235ca2bce50098466986a377b5b6df771",
     "tools/upstream_inventory.py": "4f3e6629e4551a8b7f0d9373ee993c0b1f9857a0106fad3a08c5497af4899ba8",
     "tools/acceptance_text.py": "62bc877518ab9693629a16f9187384ee08ce5541d1baa4455757140b11c765e4",
     "tests/test_acceptance_text.py": "d96d972bfd6f2bd627d2d4b01cd2ba1481e313f7f28ba6f42206ceab50db2ed6",
-    "tools/validation_report.py": "9ab41bebd1645835b05c1f15ca986db416cbd8cfccc6ec13e9b3f884538c2d74",
-    "tests/test_validation_report.py": "29128d378820c61c2c8e535570be7a24ed7a78027ce57ef813a714d2122852d2",
+    "tools/validation_report.py": "b8647fd19ac45b7bfe21dc67f8ae71ba938bab228540902eb6440b063d1a51e0",
+    "tests/test_validation_report.py": "829ceee02ce5b234314f964594767eca17eef4f2e0f49065f66855e18f8f1a47",
     "tests/test_task_priority.py": "3d47ab571b3420fb358b6c24d244c50da31d43a3a148ffed305eb569dd018deb"
   },
-  "runtime_runs": {},
+  "runtime_runs": {
+    "test-utils-ascend-jittor": {
+      "kind": "official-tests",
+      "exit_code": 0,
+      "collected": [
+        "snapshot/test/test_utils.py::test_make_cache_key",
+        "snapshot/test/test_utils.py::test_unravel_key",
+        "snapshot/test/test_utils.py::test_unravel_key_list[list]",
+        "snapshot/test/test_utils.py::test_unravel_key_list[tuple]",
+        "snapshot/test/test_utils.py::test_unravel_key_to_tuple",
+        "snapshot/test/test_utils.py::test_isin_2dim[0]",
+        "snapshot/test/test_utils.py::test_isin_2dim[1]",
+        "snapshot/test/test_utils.py::test_remove_duplicates_1dim[device0-0-tensor1]",
+        "snapshot/test/test_utils.py::test_remove_duplicates_1dim[device0-0-tensor3]",
+        "snapshot/test/test_utils.py::test_remove_duplicates_2dims[device0-0]"
+      ],
+      "reports": [
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_make_cache_key",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_make_cache_key",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_make_cache_key",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_unravel_key",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_unravel_key",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_unravel_key",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_unravel_key_list[list]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_unravel_key_list[list]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_unravel_key_list[list]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_unravel_key_list[tuple]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_unravel_key_list[tuple]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_unravel_key_list[tuple]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_unravel_key_to_tuple",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_unravel_key_to_tuple",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_unravel_key_to_tuple",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_isin_2dim[0]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_isin_2dim[0]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_isin_2dim[0]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_isin_2dim[1]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_isin_2dim[1]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_isin_2dim[1]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_remove_duplicates_1dim[device0-0-tensor1]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_remove_duplicates_1dim[device0-0-tensor1]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_remove_duplicates_1dim[device0-0-tensor1]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_remove_duplicates_1dim[device0-0-tensor3]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_remove_duplicates_1dim[device0-0-tensor3]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_remove_duplicates_1dim[device0-0-tensor3]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_remove_duplicates_2dims[device0-0]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_remove_duplicates_2dims[device0-0]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_remove_duplicates_2dims[device0-0]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "upstream_commit": "c34264a58b12471dc3e2913ea586b32431872d4c",
+      "backend": "jittor",
+      "device": "ascend",
+      "library": "tensordict",
+      "library_version": "0.10.0",
+      "torch_version": "2.0.2",
+      "torch_file": "/beegfs/home/yizhang/projects/jittor-lab/_state/tensordict-ascend/venv/lib/python3.11/site-packages/jittor/compat/shim/resources/torch/__init__.py",
+      "jittor_version": "2.0.2",
+      "probe_device": "npu:0",
+      "platform_family": "ascend",
+      "hardware": "Ascend 910B3",
+      "placement_scope": "Probe and parent-process fallback only; test workers and explicit alternate-device parameters require separate review.",
+      "fallback_before": 0,
+      "compat_version": "2.0.2",
+      "integration_version": "2.0.0.dev1",
+      "runtime_source_sha256": {
+        "jittor_tensordict/__init__.py": "9ad17f4f782e91350bda9f19b9e0b5364e6afb850a7be197bcd7d72b8c5cd0fd",
+        "jittor_tensordict/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "jittor_tensordict/consolidated_transport.py": "17574c36a677f47b61ea84e8e0d313e0c38913823471afcf30c76fae5de36718",
+        "jittor_tensordict/jagged_rebuild.py": "372d8bc93dd0ae515e315282ff1d528f6949476a177c8ceae06b4d1348c0ac48"
+      },
+      "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "compat_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "fallback_after": 0,
+      "oracle_run_id": "test-utils-ascend-torch",
+      "comparison": {
+        "kind": "official_assertions",
+        "reviewed_nodes": [
+          "snapshot/test/test_utils.py::test_make_cache_key",
+          "snapshot/test/test_utils.py::test_unravel_key",
+          "snapshot/test/test_utils.py::test_unravel_key_list[list]",
+          "snapshot/test/test_utils.py::test_unravel_key_list[tuple]",
+          "snapshot/test/test_utils.py::test_unravel_key_to_tuple",
+          "snapshot/test/test_utils.py::test_isin_2dim[0]",
+          "snapshot/test/test_utils.py::test_isin_2dim[1]",
+          "snapshot/test/test_utils.py::test_remove_duplicates_1dim[device0-0-tensor1]",
+          "snapshot/test/test_utils.py::test_remove_duplicates_1dim[device0-0-tensor3]",
+          "snapshot/test/test_utils.py::test_remove_duplicates_2dims[device0-0]"
+        ],
+        "description": "The same official utility nodes run under the Jittor candidate and an independent native PyTorch oracle on the same Ascend chip; the upstream assertions are the comparison.",
+        "atol": 0,
+        "rtol": 0
+      }
+    },
+    "test-utils-ascend-torch": {
+      "kind": "official-tests",
+      "exit_code": 0,
+      "collected": [
+        "snapshot/test/test_utils.py::test_make_cache_key",
+        "snapshot/test/test_utils.py::test_unravel_key",
+        "snapshot/test/test_utils.py::test_unravel_key_list[list]",
+        "snapshot/test/test_utils.py::test_unravel_key_list[tuple]",
+        "snapshot/test/test_utils.py::test_unravel_key_to_tuple",
+        "snapshot/test/test_utils.py::test_isin_2dim[0]",
+        "snapshot/test/test_utils.py::test_isin_2dim[1]",
+        "snapshot/test/test_utils.py::test_remove_duplicates_1dim[device0-0-tensor1]",
+        "snapshot/test/test_utils.py::test_remove_duplicates_1dim[device0-0-tensor3]",
+        "snapshot/test/test_utils.py::test_remove_duplicates_2dims[device0-0]"
+      ],
+      "reports": [
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_make_cache_key",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_make_cache_key",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_make_cache_key",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_unravel_key",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_unravel_key",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_unravel_key",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_unravel_key_list[list]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_unravel_key_list[list]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_unravel_key_list[list]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_unravel_key_list[tuple]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_unravel_key_list[tuple]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_unravel_key_list[tuple]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_unravel_key_to_tuple",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_unravel_key_to_tuple",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_unravel_key_to_tuple",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_isin_2dim[0]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_isin_2dim[0]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_isin_2dim[0]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_isin_2dim[1]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_isin_2dim[1]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_isin_2dim[1]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_remove_duplicates_1dim[device0-0-tensor1]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_remove_duplicates_1dim[device0-0-tensor1]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_remove_duplicates_1dim[device0-0-tensor1]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_remove_duplicates_1dim[device0-0-tensor3]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_remove_duplicates_1dim[device0-0-tensor3]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_remove_duplicates_1dim[device0-0-tensor3]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_remove_duplicates_2dims[device0-0]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_remove_duplicates_2dims[device0-0]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "snapshot/test/test_utils.py::test_remove_duplicates_2dims[device0-0]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "upstream_commit": "c34264a58b12471dc3e2913ea586b32431872d4c",
+      "backend": "torch",
+      "device": "ascend",
+      "library": "tensordict",
+      "library_version": "0.10.0",
+      "torch_version": "2.10.0+cpu",
+      "torch_file": "/home/yizhang/miniconda3/envs/vllm-ascend/lib/python3.10/site-packages/torch/__init__.py",
+      "jittor_version": null,
+      "probe_device": "npu:0",
+      "platform_family": "ascend",
+      "hardware": "Ascend 910B3",
+      "placement_scope": "Probe and parent-process fallback only; test workers and explicit alternate-device parameters require separate review."
+    },
+    "tutorial:tutorials/sphinx_tuto/tensordict_keys.py:ascend": {
+      "kind": "tutorial",
+      "script": "tutorials/sphinx_tuto/tensordict_keys.py",
+      "script_sha256": "fb0f1b3bd1c9b88b006ae54e0209b9d895ca41897a279a5b3046392a4986bd78",
+      "upstream_commit": "c34264a58b12471dc3e2913ea586b32431872d4c",
+      "device": "ascend",
+      "backend": "jittor",
+      "library": "tensordict",
+      "library_version": "0.10.0",
+      "torch_version": "2.0.2",
+      "torch_file": "/beegfs/home/yizhang/projects/jittor-lab/_state/tensordict-ascend/venv/lib/python3.11/site-packages/jittor/compat/shim/resources/torch/__init__.py",
+      "jittor_version": "2.0.2",
+      "probe_device": "npu:0",
+      "platform_family": "ascend",
+      "hardware": "Ascend 910B3",
+      "placement_scope": "Probe and parent-process fallback only; test workers and explicit alternate-device parameters require separate review.",
+      "fallback_before": 0,
+      "compat_version": "2.0.2",
+      "integration_version": "2.0.0.dev1",
+      "runtime_source_sha256": {
+        "jittor_tensordict/__init__.py": "9ad17f4f782e91350bda9f19b9e0b5364e6afb850a7be197bcd7d72b8c5cd0fd",
+        "jittor_tensordict/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "jittor_tensordict/consolidated_transport.py": "17574c36a677f47b61ea84e8e0d313e0c38913823471afcf30c76fae5de36718",
+        "jittor_tensordict/jagged_rebuild.py": "372d8bc93dd0ae515e315282ff1d528f6949476a177c8ceae06b4d1348c0ac48"
+      },
+      "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "compat_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "device_bytes_before": 3072,
+      "device_bytes_after": 31232,
+      "device_allocation_bytes": 28160,
+      "stdout": "TensorDict(\n...)\nTensorDict(\n...)\nTensorDict(\n...)\nTensorDict(\n...)\na\nnested\na\n('nested', 'a')\n('nested', 'double_nested', 'a')\n('nested', 'double_nested', 'b')\n('nested', 'double_nested')\n('nested', 'b')\nnested\na\n('nested', 'a')\n('nested', 'double_nested', 'a')\n('nested', 'double_nested', 'b')\n('nested', 'b')\na is a Tensor\nnested is a TensorDict\n('nested', 'a') is a Tensor\n('nested', 'double_nested') is a TensorDict\n('nested', 'double_nested', 'a') is a Tensor\n('nested', 'double_nested', 'b') is a Tensor\n('nested', 'b') is a Tensor\nTensorDict(\n...)\n\nTensorDict(\n...)\nTensorDict(\n...)\n\nTensorDict(\n...)\nTensorDict(\n    fields={\n        0: TensorDict(\n            fields={\n                0: TensorDict(\n                ...),\n                1: TensorDict(\n                ...)},\n            batch_size=(),\n            device=None,\n            is_shared=False),\n        1: TensorDict(\n        ...)},\n    batch_size=(),\n    device=None,\n    is_shared=False)\nSelect:\nTensorDict(\n...)\n\nExclude:\nTensorDict(\n...)\n",
+      "fallback_after": 0,
+      "exit_code": 0
+    },
+    "tutorial:tutorials/sphinx_tuto/tensordict_slicing.py:ascend": {
+      "kind": "tutorial",
+      "script": "tutorials/sphinx_tuto/tensordict_slicing.py",
+      "script_sha256": "397ced16def5c40c4fe7a78c2901bf4fbec1f162e4a2e332aa6dc3c911a7070b",
+      "upstream_commit": "c34264a58b12471dc3e2913ea586b32431872d4c",
+      "device": "ascend",
+      "backend": "jittor",
+      "library": "tensordict",
+      "library_version": "0.10.0",
+      "torch_version": "2.0.2",
+      "torch_file": "/beegfs/home/yizhang/projects/jittor-lab/_state/tensordict-ascend/venv/lib/python3.11/site-packages/jittor/compat/shim/resources/torch/__init__.py",
+      "jittor_version": "2.0.2",
+      "probe_device": "npu:0",
+      "platform_family": "ascend",
+      "hardware": "Ascend 910B3",
+      "placement_scope": "Probe and parent-process fallback only; test workers and explicit alternate-device parameters require separate review.",
+      "fallback_before": 0,
+      "compat_version": "2.0.2",
+      "integration_version": "2.0.0.dev1",
+      "runtime_source_sha256": {
+        "jittor_tensordict/__init__.py": "9ad17f4f782e91350bda9f19b9e0b5364e6afb850a7be197bcd7d72b8c5cd0fd",
+        "jittor_tensordict/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "jittor_tensordict/consolidated_transport.py": "17574c36a677f47b61ea84e8e0d313e0c38913823471afcf30c76fae5de36718",
+        "jittor_tensordict/jagged_rebuild.py": "372d8bc93dd0ae515e315282ff1d528f6949476a177c8ceae06b4d1348c0ac48"
+      },
+      "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "compat_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "device_bytes_before": 3072,
+      "device_bytes_after": 16788480,
+      "device_allocation_bytes": 16785408,
+      "stdout": "TensorDict(\n...)\nTensorDict(\n...)\nTensorDict(\n...)\nTensorDict(\n...)\njt.Var([[[1. 1. 1. 1. 1.]\n         [1. 1. 1. 1. 1.]\n         [1. 1. 1. 1. 1.]\n         [1. 1. 1. 1. 1.]]\n       \n        [[1. 1. 1. 1. 1.]\n         [1. 1. 1. 1. 1.]\n         [1. 1. 1. 1. 1.]\n         [1. 1. 1. 1. 1.]]\n       \n        [[0. 0. 0. 0. 0.]\n         [0. 0. 0. 0. 0.]\n         [0. 0. 0. 0. 0.]\n         [0. 0. 0. 0. 0.]]], dtype=float32) jt.Var([[1. 1. 1. 1.]\n        [1. 1. 1. 1.]\n        [0. 0. 0. 0.]], dtype=float32)\n",
+      "fallback_after": 0,
+      "exit_code": 0
+    },
+    "tutorial:tutorials/sphinx_tuto/tensordict_preallocation.py:ascend": {
+      "kind": "tutorial",
+      "script": "tutorials/sphinx_tuto/tensordict_preallocation.py",
+      "script_sha256": "915fbd45e78a14a1c425080b263cb30a26363ff8f5e82e758d65136ab3832fbe",
+      "upstream_commit": "c34264a58b12471dc3e2913ea586b32431872d4c",
+      "device": "ascend",
+      "backend": "jittor",
+      "library": "tensordict",
+      "library_version": "0.10.0",
+      "torch_version": "2.0.2",
+      "torch_file": "/beegfs/home/yizhang/projects/jittor-lab/_state/tensordict-ascend/venv/lib/python3.11/site-packages/jittor/compat/shim/resources/torch/__init__.py",
+      "jittor_version": "2.0.2",
+      "probe_device": "npu:0",
+      "platform_family": "ascend",
+      "hardware": "Ascend 910B3",
+      "placement_scope": "Probe and parent-process fallback only; test workers and explicit alternate-device parameters require separate review.",
+      "fallback_before": 0,
+      "compat_version": "2.0.2",
+      "integration_version": "2.0.0.dev1",
+      "runtime_source_sha256": {
+        "jittor_tensordict/__init__.py": "9ad17f4f782e91350bda9f19b9e0b5364e6afb850a7be197bcd7d72b8c5cd0fd",
+        "jittor_tensordict/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "jittor_tensordict/consolidated_transport.py": "17574c36a677f47b61ea84e8e0d313e0c38913823471afcf30c76fae5de36718",
+        "jittor_tensordict/jagged_rebuild.py": "372d8bc93dd0ae515e315282ff1d528f6949476a177c8ceae06b4d1348c0ac48"
+      },
+      "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "compat_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "device_bytes_before": 3072,
+      "device_bytes_after": 16824320,
+      "device_allocation_bytes": 16821248,
+      "stdout": "TensorDict(\n...)\nTensorDict(\n    fields={\n    },\n    batch_size=(10, 3),\n    device=None,\n    is_shared=False)\nTensorDict(\n...)\n",
+      "fallback_after": 0,
+      "exit_code": 0
+    }
+  },
   "raw_log_reference": "$JITTOR_LAB_ROOT/_state/all-task-audit/tensordict/host.log",
   "host_selection": [
     "tests"

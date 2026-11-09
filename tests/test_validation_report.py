@@ -15,6 +15,19 @@ def inputs():
     return json.loads((ROOT/'support/scope.json').read_text()), json.loads((ROOT/'support/results.json').read_text())
 
 
+def clean_inputs():
+    """Template tests start from a scope with no accepted evidence."""
+    scope, results = inputs()
+    results['runtime_runs'] = {}
+    for row in scope.get('upstream_features', []) + scope.get('cases', []):
+        row['backends'] = {key: 'unverified' for key in row['backends']}
+        row['runtime_evidence'] = {}
+        row['test_nodes'] = []
+        for key in ('limitations', 'selection'):
+            row.pop(key, None)
+    return scope, results
+
+
 def test_all_device_links_target_stable_bilingual_task_anchors():
     scope,results=inputs();tasks=support_matrix.tasks(scope)
     for english in (False,True):
@@ -60,7 +73,7 @@ def test_actual_bounded_evidence_is_partial_and_native_reference_is_not_a_pass()
 
 @pytest.mark.parametrize('state',['planned','blocked','failed','unsupported','not_applicable'])
 def test_plan_and_negative_records_remain_visible_without_whole_task_promotion(state):
-    scope,results=inputs()
+    scope,results=clean_inputs()
     cases=[row for row in scope['upstream_features'] if row['group']=='tests']
     row=cases[0];row['backends']['cpu']=state;row['limitations']='Only this chosen case; unavailable prerequisite'
     if state=='planned':row['selection']={'cpu':dict(reason='Small representative case',target_level='L2',command='python candidate.py',reference_command='python reference.py',model='small checkpoint',dtype='float32',input='fixed input',atol='1e-5',rtol='1e-5')}
@@ -74,7 +87,7 @@ def test_plan_and_negative_records_remain_visible_without_whole_task_promotion(s
 
 
 def test_failed_run_links_to_readable_execution_summary():
-    scope,results=inputs();row=scope['upstream_features'][0]
+    scope,results=clean_inputs();row=scope['upstream_features'][0]
     row['runtime_evidence']={'cpu':'failed-case'}
     results['runtime_runs']={'failed-case':dict(backend='jittor',device='cpu',kind='official-tests',exit_code=1,hardware='fixture CPU',collected=['tests/a.py::test_a'],reports=[dict(nodeid='tests/a.py::test_a',when='call',outcome='failed')])}
     ledger=support_matrix.render_validation(scope,results,True)
