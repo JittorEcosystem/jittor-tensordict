@@ -12,7 +12,7 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install pytest==7.4.4 'numpy>=1.26,<3' build wheel setuptools
       - name: Install frontend without initializing Jittor
-        run: python -m pip install --no-deps 'jittor-compat @ https://codeload.github.com/Jittor/jittor/tar.gz/0a23c2410cf3571e15200466b4caf4019f90d8cf#subdirectory=compat'
+        run: python -m pip install --no-deps 'jittor-compat @ https://codeload.github.com/Jittor/jittor/tar.gz/6af550ad8b49b3eb3cba6747bb12b1f72b2c1270#subdirectory=compat'
       - run: python tools/run_host_tests.py
       - run: python tools/check_package.py
       - run: python tools/upstream_inventory.py

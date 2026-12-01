@@ -9,7 +9,7 @@ description = "Version-pinned tensordict integration for Jittor"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {file = "LICENSE.txt"}
-dependencies = ["jittor @ https://codeload.github.com/Jittor/jittor/tar.gz/0a23c2410cf3571e15200466b4caf4019f90d8cf", "jittor-compat @ https://codeload.github.com/Jittor/jittor/tar.gz/0a23c2410cf3571e15200466b4caf4019f90d8cf#subdirectory=compat", "numpy>=1.26,<3"]
+dependencies = ["jittor @ https://codeload.github.com/Jittor/jittor/tar.gz/6af550ad8b49b3eb3cba6747bb12b1f72b2c1270", "jittor-compat @ https://codeload.github.com/Jittor/jittor/tar.gz/6af550ad8b49b3eb3cba6747bb12b1f72b2c1270#subdirectory=compat", "numpy>=1.26,<3"]
 
 [project.optional-dependencies]
 test = ["pytest==7.4.4", "build", "wheel"]
