@@ -12,7 +12,7 @@ Integrate a pinned **TensorDict** release with **Jittor + jittor.compat**. After
 | Jittor / jittor-compat | 2.0.2 |
 | Adapter | 2.0.0.dev1 (development release) |
 
-Host contracts have passed. Bounded official unit-test and tutorial verification records on pinned framework commit `6af550ad` are available for CPU and NVIDIA / CUDA (RTX 4090), while prior Ascend (910B3) records from `0a23c241` are preserved pending re-verification; see [support](docs/support.en.md) and [validation records](docs/validation.en.md).
+Host contracts have passed. Bounded official unit-test and tutorial verification records on pinned framework commit `4f57a675` are available for CPU and NVIDIA / CUDA (RTX 4090), while prior Ascend (910B3) records from `0a23c241` are preserved pending re-verification; see [support](docs/support.en.md) and [validation records](docs/validation.en.md).
 
 ## Getting started
 

@@ -210,7 +210,7 @@
       "sources": [
         "test/test_functorch.py"
       ],
-      "limitations": "RTX 4090 CUDA selection covers 6 official TestPyTree nodes (including explicit cuda:0 test_device_map[dest1]) on Jittor/compat 6af550ad; vmap/functorch transform nodes are not scored."
+      "limitations": "RTX 4090 CUDA selection covers 6 official TestPyTree nodes (including explicit cuda:0 test_device_map[dest1]) on Jittor/compat 4f57a675; vmap/functorch transform nodes are not scored."
     },
     {
       "backends": {
@@ -265,17 +265,110 @@
       "sources": [
         "test/test_memmap.py"
       ],
-      "limitations": "Blocked on CUDA (RTX 4090) at collection on Jittor/compat 6af550ad: jittor.compat.torch lacks StorageBase (used by MemoryMappedTensor)."
+      "limitations": "Blocked on CUDA (RTX 4090) at collection on Jittor/compat 4f57a675: jittor.compat.torch lacks StorageBase (used by MemoryMappedTensor)."
     },
     {
       "backends": {
-        "cpu": "unverified",
-        "cuda": "blocked",
+        "cpu": "partial",
+        "cuda": "partial",
         "rocm": "unverified",
         "ascend": "unverified"
       },
-      "test_nodes": [],
-      "runtime_evidence": {},
+      "test_nodes": [
+        "snapshot/test/test_nn.py::TestInteractionType::test_base",
+        "snapshot/test/test_nn.py::TestInteractionType::test_from_str_correct_conversion[str_and_expected_type0]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_from_str_correct_conversion[str_and_expected_type1]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_from_str_correct_conversion[str_and_expected_type2]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_from_str_correct_conversion[str_and_expected_type3]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_from_str_correct_conversion[str_and_expected_type4]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_from_str_correct_raise[foo]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[Bernoulli]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[Beta]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[Binomial]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[Categorical]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[Cauchy]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[Chi2]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[ContinuousBernoulli]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[Dirichlet]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[Exponential]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[FisherSnedecor]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[Gamma]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[HalfCauchy]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[HalfNormal]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[InverseGamma]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[Kumaraswamy]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[LKJCholesky]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[Laplace]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[LogNormal]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[LogisticNormal]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[LowRankMultivariateNormal]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[MixtureSameFamily]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[Multinomial]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[MultivariateNormal]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[Normal]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[OneHotCategorical]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[OneHotCategoricalStraightThrough]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[Pareto]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[Poisson]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[RelaxedBernoulli]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[RelaxedOneHotCategorical]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[Uniform]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[VonMises]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[Weibull]",
+        "snapshot/test/test_nn.py::TestInteractionType::test_deterministic_sample[Wishart]",
+        "snapshot/test/test_nn.py::test_keyerr_msg",
+        "snapshot/test/test_nn.py::test_input",
+        "snapshot/test/test_nn.py::test_method_forward",
+        "snapshot/test/test_nn.py::test_serialization[True]",
+        "snapshot/test/test_nn.py::TestAddStateIndependentNormalScale::test_add_scale_basic",
+        "snapshot/test/test_nn.py::TestAddStateIndependentNormalScale::test_add_scale_sequence",
+        "snapshot/test/test_nn.py::TestAddStateIndependentNormalScale::test_add_scale_init_value",
+        "snapshot/test/test_nn.py::TestAsTDM::test_module[d-c]",
+        "snapshot/test/test_nn.py::TestAsTDM::test_module[out_keys1-in_keys1]",
+        "snapshot/test/test_nn.py::TestAsTDM::test_free_func[d-c]",
+        "snapshot/test/test_nn.py::TestAsTDM::test_free_func[out_keys1-in_keys1]",
+        "snapshot/test/test_nn.py::TestCompositeDist::test_set_composite_lp_aggregate",
+        "snapshot/test/test_nn.py::TestCompositeDist::test_from_distributions",
+        "snapshot/test/test_nn.py::TestCompositeDist::test_log_prob",
+        "snapshot/test/test_nn.py::TestCompositeDist::test_log_prob_composite",
+        "snapshot/test/test_nn.py::TestCompositeDist::test_entropy_composite_legacy",
+        "snapshot/test/test_nn.py::TestProbabilisticTensorDictModule::test_tdprobseq_inplace[True-True]",
+        "snapshot/test/test_nn.py::TestProbabilisticTensorDictModule::test_tdprobseq_inplace[False-False]",
+        "snapshot/test/test_nn.py::TestProbabilisticTensorDictModule::test_probabilistic_n_samples[2-True]",
+        "snapshot/test/test_nn.py::TestProbabilisticTensorDictModule::test_probabilistic_n_samples[None-False]",
+        "snapshot/test/test_nn.py::TestSIM::test_cm[random]",
+        "snapshot/test/test_nn.py::TestSIM::test_cm[mode]",
+        "snapshot/test/test_nn.py::TestSIM::test_dec[random]",
+        "snapshot/test/test_nn.py::TestSIM::test_dec[mode]",
+        "snapshot/test/test_nn.py::TestSelectOutKeys::test_tdmodule[False-out_d_key0]",
+        "snapshot/test/test_nn.py::TestSelectOutKeys::test_tdmodule_dispatch[False-out_d_key0]",
+        "snapshot/test/test_nn.py::TestSkipExisting::test_global[True]",
+        "snapshot/test/test_nn.py::TestSkipExisting::test_module",
+        "snapshot/test/test_nn.py::TestSkipExisting::test_tdmodule",
+        "snapshot/test/test_nn.py::TestSkipExisting::test_tdseq",
+        "snapshot/test/test_nn.py::TestStateDict::test_sd_params[True]",
+        "snapshot/test/test_nn.py::TestStateDict::test_sd_params[False]",
+        "snapshot/test/test_nn.py::TestTDModule::test_module_method_and_kwargs",
+        "snapshot/test/test_nn.py::TestTDModule::test_mutable_sequence",
+        "snapshot/test/test_nn.py::TestTDModule::test_auto_unravel",
+        "snapshot/test/test_nn.py::TestTDModule::test_input_keys[True]",
+        "snapshot/test/test_nn.py::TestTDModule::test_unused_out_to_in_map",
+        "snapshot/test/test_nn.py::TestTDSequence::test_tdseq_inplace[True-True]",
+        "snapshot/test/test_nn.py::TestTDSequence::test_tdseq_inplace[False-False]",
+        "snapshot/test/test_nn.py::TestTDSequence::test_ordered_dict",
+        "snapshot/test/test_nn.py::TestTDSequence::test_ordered_dict_select_subsequence",
+        "snapshot/test/test_nn.py::TestTDSequence::test_ordered_dict_select_outkeys",
+        "snapshot/test/test_nn.py::TestTensorDictParams::test_constructors",
+        "snapshot/test/test_nn.py::TestTensorDictParams::test_td_params_tying",
+        "snapshot/test/test_nn.py::TestTensorDictParams::test_tdparams_clone",
+        "snapshot/test/test_nn.py::TestTensorDictParams::test_inplace_ops",
+        "snapshot/test/test_nn.py::TestToModule::test_params_detach[True]",
+        "snapshot/test/test_nn.py::TestToModule::test_params_detach[False]"
+      ],
+      "runtime_evidence": {
+        "cpu": "test-nn-cpu-jittor",
+        "cuda": "test-nn-cuda-jittor"
+      },
       "id": "official:tests:test/test_nn.py",
       "group": "tests",
       "category": "official_tests",
@@ -284,7 +377,7 @@
       "sources": [
         "test/test_nn.py"
       ],
-      "limitations": "Blocked on CUDA (RTX 4090) at collection on Jittor/compat 6af550ad: progressed past Binomial and LKJCholesky, now blocked in TestInteractionType because jittor.compat.torch.distributions lacks Cauchy (and additional unimplemented distributions)."
+      "limitations": "Unblocked at collection on Jittor/compat 4f57a675 (475 collected, 0 collection errors; full file: 356 passed, 117 failed, 2 skipped, zero fallback on both x86_64 CPU and RTX 4090 CUDA); 89 curated nodes covering all 41 passing TestInteractionType tests (including all 16 newly added distributions) and every passing test class pass against matched PyTorch oracles. Remaining 117 failures stem from Jittor/compat gaps: nn.Module._parameters (34), nn.Module._forward_hooks / select_out_keys (30), CompositeDist batch shapes (21), Uniform.mode (12), Sequential.__setitem__ (6), Geometric/Gumbel/NegativeBinomial/StudentT adapters (4), and serialization/buffer/vmap/icdf (10); 2 functorch tests skipped."
     },
     {
       "backends": {
@@ -322,7 +415,7 @@
       "sources": [
         "test/test_tensorclass.py"
       ],
-      "limitations": "RTX 4090 CUDA selection covers 16 official tensorclass nodes (including explicit cuda:0 test_device[device1]) on Jittor/compat 6af550ad; the remaining test_tensorclass.py nodes are not scored."
+      "limitations": "RTX 4090 CUDA selection covers 16 official tensorclass nodes (including explicit cuda:0 test_device[device1]) on Jittor/compat 4f57a675; the remaining test_tensorclass.py nodes are not scored."
     },
     {
       "backends": {
@@ -391,7 +484,7 @@
       "sources": [
         "test/test_tensordict.py"
       ],
-      "limitations": "Unblocked at collection on Jittor/compat 6af550ad (12,180 nodes collected); 46 shared CPU/CUDA nodes pass on CPU (46/46) and 66 nodes pass on RTX 4090 CUDA (66/66 including test_create_on_device and 19 explicit cuda:0 device1 nodes across TestGeneric and TestTensorDictsRequiresGrad); remaining test_tensordict.py nodes are not scored."
+      "limitations": "Unblocked at collection on Jittor/compat 4f57a675 (12,180 nodes collected); 46 shared CPU/CUDA nodes pass on CPU (46/46) and 66 nodes pass on RTX 4090 CUDA (66/66 including test_create_on_device and 19 explicit cuda:0 device1 nodes across TestGeneric and TestTensorDictsRequiresGrad); remaining test_tensordict.py nodes are not scored."
     },
     {
       "backends": {
@@ -450,7 +543,7 @@
       "sources": [
         "test/test_utils.py"
       ],
-      "limitations": "35 shared CPU/CUDA official utility nodes pass on CPU (35/35) and RTX 4090 CUDA (53/53 including all 18 explicit cuda:0 device1 remove_duplicates nodes) on Jittor/compat 6af550ad; test_parse_tensor_dict_string fails on Jittor tuple Size repr and combinatorial test_getitem_batch_size* nodes are not scored. Ascend 910B3 passed 10 nodes on prior pin 0a23c241 and awaits re-verification on 6af550ad."
+      "limitations": "35 shared CPU/CUDA official utility nodes pass on CPU (35/35) and RTX 4090 CUDA (53/53 including all 18 explicit cuda:0 device1 remove_duplicates nodes) on Jittor/compat 4f57a675; test_parse_tensor_dict_string fails on Jittor tuple Size repr and combinatorial test_getitem_batch_size* nodes are not scored. Ascend 910B3 passed 10 nodes on prior pin 0a23c241 and awaits re-verification on 4f57a675."
     },
     {
       "backends": {
@@ -469,7 +562,7 @@
       "sources": [
         "tutorials/sphinx_tuto/data_fashion.py"
       ],
-      "limitations": "Blocked on CUDA (RTX 4090) on Jittor/compat 6af550ad: torchvision.datasets.FashionMNIST is a stub without len(), and MemoryMappedTensor requires missing torch.StorageBase."
+      "limitations": "Blocked on CUDA (RTX 4090) on Jittor/compat 4f57a675: torchvision.datasets.FashionMNIST is a stub without len(), and MemoryMappedTensor requires missing torch.StorageBase."
     },
     {
       "backends": {
@@ -488,17 +581,19 @@
       "sources": [
         "tutorials/sphinx_tuto/export.py"
       ],
-      "limitations": "Blocked on CUDA (RTX 4090) on Jittor/compat 6af550ad: LKJCholesky import now passes, then blocked by NotImplementedError because jittor.compat.torch does not implement torch.export.ExportedProgram.graph_module."
+      "limitations": "Blocked on CUDA (RTX 4090) on Jittor/compat 4f57a675: LKJCholesky import now passes, then blocked by NotImplementedError because jittor.compat.torch does not implement torch.export.ExportedProgram.graph_module."
     },
     {
       "backends": {
         "cpu": "unverified",
-        "cuda": "blocked",
+        "cuda": "supported",
         "rocm": "unverified",
         "ascend": "unverified"
       },
       "test_nodes": [],
-      "runtime_evidence": {},
+      "runtime_evidence": {
+        "cuda": "tutorial:tutorials/sphinx_tuto/streamed_tensordict.py:cuda"
+      },
       "id": "official:examples:tutorials/sphinx_tuto/streamed_tensordict.py",
       "group": "examples",
       "category": "official_examples",
@@ -506,8 +601,7 @@
       "description_en": "tutorials/sphinx_tuto/streamed_tensordict.py",
       "sources": [
         "tutorials/sphinx_tuto/streamed_tensordict.py"
-      ],
-      "limitations": "Blocked on CUDA (RTX 4090) on Jittor/compat 6af550ad: LazyStackedTensorDict repr now passes via Tensor.is_shared(), then data + 1 fails because jittor.compat.torch lacks _foreach_add."
+      ]
     },
     {
       "backends": {
@@ -526,7 +620,7 @@
       "sources": [
         "tutorials/sphinx_tuto/tensorclass_fashion.py"
       ],
-      "limitations": "Blocked on CUDA (RTX 4090) on Jittor/compat 6af550ad: torchvision.datasets.FashionMNIST is a stub without len(), and MemoryMappedTensor requires missing torch.StorageBase."
+      "limitations": "Blocked on CUDA (RTX 4090) on Jittor/compat 4f57a675: torchvision.datasets.FashionMNIST is a stub without len(), and MemoryMappedTensor requires missing torch.StorageBase."
     },
     {
       "backends": {
@@ -545,7 +639,7 @@
       "sources": [
         "tutorials/sphinx_tuto/tensorclass_imagenet.py"
       ],
-      "limitations": "Blocked on CUDA (RTX 4090) on Jittor/compat 6af550ad: torchvision.datasets.ImageFolder is a stub without len() (plus missing hymenoptera_data dataset and torch.StorageBase for MemoryMappedTensor)."
+      "limitations": "Blocked on CUDA (RTX 4090) on Jittor/compat 4f57a675: torchvision.datasets.ImageFolder is a stub without len() (plus missing hymenoptera_data dataset and torch.StorageBase for MemoryMappedTensor)."
     },
     {
       "backends": {
@@ -567,7 +661,7 @@
       "sources": [
         "tutorials/sphinx_tuto/tensordict_keys.py"
       ],
-      "limitations": "Verified on RTX 4090 CUDA under Jittor/compat 6af550ad; Ascend 910B3 passed on prior pin 0a23c241 and awaits re-verification on 6af550ad; CPU/ROCm unverified."
+      "limitations": "Verified on RTX 4090 CUDA under Jittor/compat 4f57a675; Ascend 910B3 passed on prior pin 0a23c241 and awaits re-verification on 4f57a675; CPU/ROCm unverified."
     },
     {
       "backends": {
@@ -586,7 +680,7 @@
       "sources": [
         "tutorials/sphinx_tuto/tensordict_memory.py"
       ],
-      "limitations": "Blocked on CUDA (RTX 4090) on Jittor/compat 6af550ad: jittor.compat.torch lacks StorageBase required by MemoryMappedTensor."
+      "limitations": "Blocked on CUDA (RTX 4090) on Jittor/compat 4f57a675: jittor.compat.torch lacks StorageBase required by MemoryMappedTensor."
     },
     {
       "backends": {
@@ -628,17 +722,19 @@
       "sources": [
         "tutorials/sphinx_tuto/tensordict_preallocation.py"
       ],
-      "limitations": "Verified on RTX 4090 CUDA under Jittor/compat 6af550ad; Ascend 910B3 passed on prior pin 0a23c241 and awaits re-verification on 6af550ad; CPU/ROCm unverified."
+      "limitations": "Verified on RTX 4090 CUDA under Jittor/compat 4f57a675; Ascend 910B3 passed on prior pin 0a23c241 and awaits re-verification on 4f57a675; CPU/ROCm unverified."
     },
     {
       "backends": {
         "cpu": "unverified",
-        "cuda": "blocked",
+        "cuda": "supported",
         "rocm": "unverified",
         "ascend": "unverified"
       },
       "test_nodes": [],
-      "runtime_evidence": {},
+      "runtime_evidence": {
+        "cuda": "tutorial:tutorials/sphinx_tuto/tensordict_shapes.py:cuda"
+      },
       "id": "official:examples:tutorials/sphinx_tuto/tensordict_shapes.py",
       "group": "examples",
       "category": "official_examples",
@@ -646,8 +742,7 @@
       "description_en": "tutorials/sphinx_tuto/tensordict_shapes.py",
       "sources": [
         "tutorials/sphinx_tuto/tensordict_shapes.py"
-      ],
-      "limitations": "Blocked on CUDA (RTX 4090) on Jittor/compat 6af550ad: LazyStackedTensorDict repr now passes via Tensor.is_shared(), then torch.stack([tensordict, cloned_tensordict]) fails because jittor.compat.torch.stack does not dispatch __torch_function__ for TensorDict (JittorError: type <TensorDict> not support for jittor array)."
+      ]
     },
     {
       "backends": {
@@ -669,7 +764,7 @@
       "sources": [
         "tutorials/sphinx_tuto/tensordict_slicing.py"
       ],
-      "limitations": "Verified on RTX 4090 CUDA under Jittor/compat 6af550ad; Ascend 910B3 passed on prior pin 0a23c241 and awaits re-verification on 6af550ad; CPU/ROCm unverified."
+      "limitations": "Verified on RTX 4090 CUDA under Jittor/compat 4f57a675; Ascend 910B3 passed on prior pin 0a23c241 and awaits re-verification on 4f57a675; CPU/ROCm unverified."
     }
   ]
 }

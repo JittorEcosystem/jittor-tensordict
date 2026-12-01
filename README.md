@@ -12,7 +12,7 @@
 | Jittor / jittor-compat | 2.0.2 |
 | 本 adapter | 2.0.0.dev1（开发版） |
 
-主机契约检查已通过；CPU 与 NVIDIA / CUDA（RTX 4090）在固定框架提交 `6af550ad` 上的部分官方单测及教程验收结果已记录（Ascend 910B3 保留旧提交 `0a23c241` 的历史记录，待在新基线上复验），详见[支持范围](docs/support.md)与[验证记录](docs/validation.md)。
+主机契约检查已通过；CPU 与 NVIDIA / CUDA（RTX 4090）在固定框架提交 `4f57a675` 上的部分官方单测及教程验收结果已记录（Ascend 910B3 保留旧提交 `0a23c241` 的历史记录，待在新基线上复验），详见[支持范围](docs/support.md)与[验证记录](docs/validation.md)。
 
 ## 开始使用
 
