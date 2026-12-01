@@ -12,7 +12,7 @@ Integrate a pinned **TensorDict** release with **Jittor + jittor.compat**. After
 | Jittor / jittor-compat | 2.0.2 |
 | Adapter | 2.0.0.dev1 (development release) |
 
-Host contracts have passed. Official runtime and chip acceptance remain pending; see [support](docs/support.en.md) and [validation records](docs/validation.en.md).
+Host contracts have passed. Bounded official unit-test and tutorial verification records are available for CPU, NVIDIA / CUDA (RTX 4090), and Ascend (910B3); see [support](docs/support.en.md) and [validation records](docs/validation.en.md).
 
 ## Getting started
 

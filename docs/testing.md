@@ -17,7 +17,7 @@ python tools/run_upstream_tests.py --backend torch --device cpu --suite utilitie
 
 结果记录收集节点、setup/call/teardown、skip、xfail、错误和版本。验收要求选定节点的三个阶段全部通过，并提供各测试节点与 worker 的设备位置、fallback 记录和独立 PyTorch 数值对照。
 
-当前 5 项仍因独立 oracle bootstrap 缺失而跳过，设置 `JITTOR_VERL_ORACLE_BOOTSTRAP` 指向经过审查的外部 bootstrap 才能补验。TensorDict CUDA 重建测试以 `--runtime` 显式启用。CPU/CUDA 执行器已提供，但未运行；ROCm/Ascend 仅列待验收。
+当前 5 项仍因独立 oracle bootstrap 缺失而跳过，设置 `JITTOR_VERL_ORACLE_BOOTSTRAP` 指向经过审查的外部 bootstrap 才能补验。TensorDict CUDA 重建测试以 `--runtime` 显式启用。已记录 CPU、NVIDIA / CUDA（RTX 4090）与 Ascend（910B3）的部分官方运行证据；ROCm 仍待验收。
 
 三项 TensorDict CUDA 回归位于 `tests/test_dense_cuda.py`，用 `JITTOR_TORCH_SHIM=1 python -m pytest --runtime tests/test_dense_cuda.py` 显式执行。缺少 CUDA 或依赖会失败。
 
