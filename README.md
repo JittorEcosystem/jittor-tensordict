@@ -12,7 +12,7 @@
 | Jittor / jittor-compat | 2.0.2 |
 | 本 adapter | 2.0.0.dev1（开发版） |
 
-主机契约检查已通过，官方运行与芯片验收待验证。详见[支持范围](docs/support.md)与[验证记录](docs/validation.md)。
+主机契约检查已通过；CPU、NVIDIA / CUDA（RTX 4090）与 Ascend（910B3）的部分官方单测及教程验收结果已记录，详见[支持范围](docs/support.md)与[验证记录](docs/validation.md)。
 
 ## 开始使用
 
