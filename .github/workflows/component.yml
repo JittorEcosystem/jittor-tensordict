@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: Jittor/jittor
-          ref: 4f57a675661e99936cc8319957304e02eff41797
+          ref: 062d595e9d62e84141e864ba2670e4aeddcf0037
           path: .core-input
       - name: Move measured core outside integration source
         run: mv .core-input "$RUNNER_TEMP/jittor-core"
