@@ -17,7 +17,7 @@ python tools/run_upstream_tests.py --backend torch --device cpu --suite utilitie
 
 Execution records include collected nodes, setup/call/teardown, skips, xfails, errors and versions. Acceptance requires all three phases to pass for every selected node, with device placement and fallback records for each tested node and worker, plus independent PyTorch numerical comparisons.
 
-5 current tests remain skipped because the independent oracle bootstrap is unavailable. Set `JITTOR_VERL_ORACLE_BOOTSTRAP` to a reviewed external bootstrap for acceptance. TensorDict's CUDA rebuild test requires explicit `--runtime`. Bounded official runtime evidence on pinned commit `4f57a675` is recorded for CPU and NVIDIA / CUDA (RTX 4090); Ascend (910B3) retains prior `0a23c241` records pending re-verification and ROCm remains pending.
+5 current tests remain skipped because the independent oracle bootstrap is unavailable. Set `JITTOR_VERL_ORACLE_BOOTSTRAP` to a reviewed external bootstrap for acceptance. TensorDict's CUDA rebuild test requires explicit `--runtime`. Bounded official runtime evidence on pinned commit `062d595e` is recorded for CPU and NVIDIA / CUDA (RTX 4090); Ascend (910B3) retains prior `0a23c241` records pending re-verification and ROCm remains pending.
 
 Three TensorDict CUDA regressions live in `tests/test_dense_cuda.py`. Run explicitly with `JITTOR_TORCH_SHIM=1 python -m pytest --runtime tests/test_dense_cuda.py`. Missing CUDA or dependencies fail.
 

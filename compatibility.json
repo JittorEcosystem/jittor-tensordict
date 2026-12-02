@@ -3,7 +3,7 @@
   "package": "jittor-tensordict",
   "version": "2.0.0.dev1",
   "entry_point": "jittor_tensordict",
-  "framework_source_commit": "4f57a675661e99936cc8319957304e02eff41797",
+  "framework_source_commit": "062d595e9d62e84141e864ba2670e4aeddcf0037",
   "upstream_versions": [
     "0.10.0"
   ],
